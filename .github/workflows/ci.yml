@@ -27,7 +27,7 @@ jobs:
           curl -fsS http://localhost:3000/health
           docker compose ps --status running --services | grep -q worker
           docker compose restart web
-          curl -fsS --retry 10 --retry-connrefused http://localhost:3000/health
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 3 http://localhost:3000/health
       - name: Enroll a synthetic member and check roles, balance and restore
         run: |
           export SETUP_CODE="$(sed -n 's/^SETUP_CODE=//p' .env)"
@@ -40,3 +40,4 @@ jobs:
           docker compose restart db web
           curl -fsS --retry 12 --retry-all-errors --retry-delay 3 http://localhost:3000/health
           test "$(docker compose exec -T db psql -U openpass -d openpass -Atc 'SELECT COUNT(*) FROM ledger')" = 9
+

@@ -1,0 +1,10 @@
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Installation {
+  id Int @id
+  name String
+  language String
+  @@map("installation")
+}

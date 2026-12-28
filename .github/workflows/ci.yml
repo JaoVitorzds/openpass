@@ -1,0 +1,30 @@
+name: Application
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm pages
+      - run: pnpm exec playwright install chromium --with-deps
+      - run: |
+          pnpm exec vite preview showcase --port 4173 &
+          sleep 3
+          pnpm exec playwright test demo
+      - name: Clean installation with throwaway settings
+        run: |
+          node setup.mjs
+          curl -fsS http://localhost:3000/health
+          docker compose ps --status running --services | grep -q worker
+          docker compose restart web
+          curl -fsS --retry 10 --retry-connrefused http://localhost:3000/health

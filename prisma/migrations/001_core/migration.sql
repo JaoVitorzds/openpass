@@ -1,0 +1,17 @@
+CREATE TABLE installation(id int primary key check(id=1), name text not null, language text not null);
+CREATE TABLE org(id text primary key, name text not null, currency text not null, zone text not null, stores jsonb not null, options jsonb not null default '{}');
+CREATE TABLE staff(org text references org, account text, role text not null check(role in ('owner','admin','manager','cashier')), primary key(org,account));
+CREATE TABLE invite(hash text primary key, org text references org, role text not null, expires timestamptz not null);
+CREATE TABLE program(id text primary key, org text not null references org, design jsonb not null, live jsonb, version int not null default 0, published int, unique(org,id));
+CREATE TABLE publication(program text references program, version int, design jsonb not null, actor text, at timestamptz default now(), primary key(program,version));
+CREATE TABLE member(id text primary key, org text not null, program text not null, name text not null, code text unique not null, qr text unique not null, recovery text unique not null, active boolean not null default true, revision int not null default 0, balance int not null default 0 check(balance>=0), expires bigint, consent timestamptz default now(), updated bigint not null, foreign key(org,program) references program(org,id), unique(org,program,id));
+CREATE INDEX enrolled ON member(org,program);
+CREATE TABLE ledger(org text, program text, member text, id text, revision int, version int, actor text not null, entry jsonb not null, primary key(org,id), unique(member,revision), foreign key(org,program,member) references member(org,program,id), foreign key(program,version) references publication);
+CREATE FUNCTION deny_mutation() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Append only'; END $$;
+CREATE TRIGGER immutable BEFORE UPDATE OR DELETE ON ledger FOR EACH ROW EXECUTE FUNCTION deny_mutation();
+CREATE TRIGGER immutable BEFORE UPDATE OR DELETE ON publication FOR EACH ROW EXECUTE FUNCTION deny_mutation();
+CREATE TABLE outbox(id bigserial primary key, org text, program text, member text, revision int not null, target text not null, state text not null default 'pending', payload jsonb, foreign key(org,program,member) references member(org,program,id));
+CREATE INDEX pending ON outbox(state,id);
+CREATE TABLE registration(device text, member text references member, push text not null, primary key(device,member));
+CREATE TABLE limits(hash text primary key, total int default 1, until timestamptz not null);
+CREATE TABLE sandbox(id text primary key, data jsonb not null, until timestamptz not null, uses int default 0);

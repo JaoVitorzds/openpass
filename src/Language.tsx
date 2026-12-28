@@ -61,7 +61,7 @@ export function Language({
               </>
             )}
           </svg>
-          {i ? "PT" : "EN"}
+          <span>{i ? "PT" : "EN"}</span>
         </button>
       ))}
     </div>

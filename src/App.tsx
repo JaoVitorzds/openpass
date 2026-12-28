@@ -27,6 +27,7 @@ import {
 } from "./domain";
 import { local, type Send, type RequestData } from "./io";
 import { Language, portuguese } from "./Language";
+import { Directory } from "./Directory";
 import { Studio } from "./Studio";
 import { Checkout, Events, Lookup, Modal } from "./Checkout";
 import { QRCodeSVG } from "qrcode.react";
@@ -87,18 +88,27 @@ export function App({
   const t: T = (a, b) => (pt ? b : a),
     locked = useRef(false),
     savingRef = useRef(false);
+  const from = useRef("studio");
   const go = (v: string) => {
+    if (v === "checkout" || v === "card" || v === "join")
+      from.current = page === "join" ? "studio" : page;
+    if (v === "profile") from.current = "profile";
+    document.querySelector(".shell main")?.scrollTo(0, 0);
     open(false);
     show("");
     fail("");
     route(v);
     window.scrollTo(0, 0);
   };
-  const live = s.live || d,
+  const live = demo && page === "join" ? d : s.live || d,
     member = s.member,
     editOK = permitted(s.role, "edit"),
     different = JSON.stringify(live) !== JSON.stringify(d);
-  const qr = demo ? s.join.replace("join", "card") : s.join;
+  const qr = demo
+    ? s.join.replace("?view=join", "?view=card")
+    : s.live
+      ? s.join
+      : "OpenPass preview";
   useEffect(() => {
     document.documentElement.lang = pt ? "pt-BR" : "en";
     localStorage.setItem("op-lang", pt ? "pt" : "en");
@@ -119,7 +129,7 @@ export function App({
       if (op === "reset" || r.id !== s.id) {
         edit(r.design);
         undo(undefined);
-        go("studio");
+        go(r.role === "cashier" ? "scan" : "studio");
       }
       return true;
     } catch (e) {
@@ -175,7 +185,7 @@ export function App({
   const panel = { s, t, go, page, call, busy };
   const toggle = <Language pt={pt} set={lang} />;
   const back = (
-    <button aria-label="Back" onClick={() => go(editOK ? "studio" : "scan")}>
+    <button aria-label="Back" onClick={() => go(from.current)}>
       <ArrowLeft />
     </button>
   );
@@ -192,7 +202,11 @@ export function App({
       )}
     </p>
   );
-  const checkout = demo ? () => go("checkout") : undefined;
+  const checkout = demo
+    ? async () => {
+        if (await call("lookup", { code: "MC-03842157" })) go("checkout");
+      }
+    : undefined;
   const home = t("Overview", "Visão geral"),
     programs = t("Programs", "Programas"),
     activity = t("Activity", "Atividade");
@@ -201,14 +215,16 @@ export function App({
     ["programs", programs, Layers],
     ["studio", "Card Studio", Ticket],
     ["members", t("Members", "Clientes"), Users],
-    ["scan", "Scanner", ScanLine],
+    ["scan", t("Scanner", "Caixa"), ScanLine],
     ["activity", activity, ChartNoAxesColumn],
     ["settings", t("Settings", "Configurações"), Settings],
   ] as const;
   const navbutton = ([key, title, Icon]: (typeof nav)[number]) => (
     <button
       key={key}
-      aria-current={page === key ? "page" : undefined}
+      aria-current={
+        (page === "profile" ? "members" : page) === key ? "page" : undefined
+      }
       onClick={() => go(key)}
     >
       <Icon />
@@ -218,7 +234,13 @@ export function App({
   const openCard = (m: Member) => (
     <>
       <Apple
-        {...{ d: live, n: m.balance, t, qr: demo ? qr : m.qr, code: m.code }}
+        {...{
+          d: live,
+          n: m.balance,
+          t,
+          qr: demo ? qr + (m.id === "lia" ? "" : "&member=" + m.id) : m.qr,
+          code: m.code,
+        }}
       />
       <h2>
         {m.name} · {m.balance} / {live.goal}
@@ -246,7 +268,7 @@ export function App({
             m: member,
             busy,
             error,
-            exit: () => go(demo ? "studio" : "scan"),
+            exit: () => go(from.current),
             scan: () => go("scan"),
             history: () => show("history"),
             retry: () => call("retry", { member: member.id }),
@@ -288,9 +310,21 @@ export function App({
               )}
               {demo ? (
                 <>
+                  <small>
+                    {t(
+                      "Enrollment preview. Open an existing sample card with the published rules below.",
+                      "Prévia da adesão. Veja abaixo um cartão de exemplo com as regras publicadas.",
+                    )}
+                  </small>
                   <button className="primary" onClick={() => go("card")}>
                     {t("Open web card", "Abrir cartão web")}
                   </button>
+                  <small>
+                    {t(
+                      "Shop QR · Opens the sample enrollment page on another device.",
+                      "QR da loja · Abre a adesão de exemplo em outro aparelho.",
+                    )}
+                  </small>
                   <QRCodeSVG size={190} value={s.join} marginSize={4} />
                 </>
               ) : (
@@ -326,7 +360,7 @@ export function App({
                 .filter((x) => editOK || x[0] === "scan")
                 .map(navbutton)}
             </nav>
-            {checkout && (
+            {checkout && page === "studio" && (
               <button className="try" onClick={checkout}>
                 <ScanLine />
                 {t("Try the checkout", "Testar caixa")}
@@ -363,12 +397,19 @@ export function App({
                 <Menu />
               </button>
               <div className="crumb">
-                {programs}　/　<b>{live.name}</b>
+                <button onClick={() => go("programs")}>{programs}</button> /{" "}
+                <b>{page === "studio" ? d.name : live.name}</b>
               </div>
               {page === "studio" && (
                 <>
-                  {different && (
-                    <small className="pending">{t("Draft", "Rascunho")}</small>
+                  {different && demo && (
+                    <button
+                      className="apply"
+                      disabled={!!saving}
+                      onClick={() => show("publish")}
+                    >
+                      {t("Apply to demo", "Aplicar na demo")}
+                    </button>
                   )}
                   <button
                     aria-live="polite"
@@ -411,7 +452,10 @@ export function App({
                 </>
               )}
               {page !== "studio" && (
-                <b>{nav.find((x) => x[0] === page)?.[1]}</b>
+                <div className="row">
+                  {demo && <small className="badge">Demo</small>}
+                  {toggle}
+                </div>
               )}
             </header>
             {message}
@@ -433,10 +477,24 @@ export function App({
               />
             ) : (
               <section className="inner stack">
-                <h1>{nav.find((x) => x[0] === page)?.[1]}</h1>
-                {notice}
-                {page === "scan" ? (
+                {page !== "profile" && (
+                  <h1>{nav.find((x) => x[0] === page)?.[1]}</h1>
+                )}
+                {["members", "overview", "activity", "profile"].includes(
+                  page,
+                ) ? (
                   <>
+                    <Directory key={page} {...panel} demo={demo} />
+                    {!demo && page === "members" && extra?.(panel)}
+                  </>
+                ) : page === "scan" ? (
+                  <>
+                    <p>
+                      {t(
+                        "Read the QR on a member card or type the code beneath it. Looking up a card does not change its balance.",
+                        "Leia o QR do cartão do cliente ou digite o código abaixo dele. Consultar não muda o saldo.",
+                      )}
+                    </p>
                     <Lookup
                       t={t}
                       lookup={async (code) => {
@@ -445,7 +503,8 @@ export function App({
                     />
                     {demo && (
                       <button onClick={checkout}>
-                        Lia Costa · MC-03842157
+                        {t("Try sample", "Usar exemplo")} · Lia Costa ·
+                        MC-03842157
                       </button>
                     )}
                   </>
@@ -453,42 +512,36 @@ export function App({
                   extra?.(panel)
                 ) : (
                   <>
-                    {page === "activity" && (
-                      <Events t={t} events={member!.events} />
-                    )}
-                    {page === "overview" && (
-                      <>
-                        <h2>
-                          {t("Returning members", "Clientes recorrentes")} · 1
-                        </h2>
-                        <p>
-                          {t(
-                            "At least two purchases",
-                            "Pelo menos duas compras",
-                          )}{" "}
-                          · {t("Redemptions", "Resgates")}{" "}
-                          {
-                            member!.events.filter((x) => x.kind === "redeem")
-                              .length
-                          }
-                        </p>
-                        <button onClick={() => go("activity")}>
-                          {activity}
-                        </button>
-                      </>
-                    )}
                     {page === "programs" && (
-                      <button onClick={() => go("studio")}>
-                        <Compact d={live} n={7} />
-                      </button>
-                    )}
-                    {page === "members" && (
-                      <button onClick={checkout}>
-                        Lia Costa · MC-03842157
-                      </button>
+                      <div className="profile">
+                        <div className="stack">
+                          <div>
+                            <span className="tag">
+                              {t("Published", "Publicado")}
+                            </span>
+                          </div>
+                          <h2>{live.name}</h2>
+                          <p>
+                            {live.goal} · {reward(live, t)}
+                          </p>
+                          <button
+                            className="primary"
+                            onClick={() => go("studio")}
+                          >
+                            {t("Edit in Card Studio", "Editar no Card Studio")}
+                          </button>
+                          <button onClick={() => go("members")}>
+                            <Users />
+                            {t("View members", "Ver clientes")} ·{" "}
+                            {s.members?.length}
+                          </button>
+                        </div>
+                        <Compact d={live} n={s.member?.balance || 0} />
+                      </div>
                     )}
                     {page === "settings" && (
                       <>
+                        {notice}
                         {toggle}
                         <button onClick={() => theme(!dark)}>
                           {t("Switch theme", "Trocar tema")}
@@ -584,7 +637,9 @@ export function App({
                     go("programs");
                 }}
               >
-                {t("Confirm publication", "Confirmar publicação")}
+                {demo
+                  ? t("Apply to demo", "Aplicar na demo")
+                  : t("Confirm publication", "Confirmar publicação")}
               </button>
             </>
           )}

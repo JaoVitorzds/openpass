@@ -149,6 +149,12 @@ export function Studio({
             <Undo2 />
           </button>
         </div>
+        <small className="intro">
+          {t(
+            "Customize the sample. Your customers keep the published version until you apply changes.",
+            "Edite o exemplo. Os clientes mantêm a versão publicada até você aplicar as mudanças.",
+          )}
+        </small>
         <div className="tabs">
           {[
             t("Design", "Design"),
@@ -326,7 +332,7 @@ export function Studio({
         <Card {...{ d: { ...d, goal }, n, qr, t, code: "MC-03842157" }} />
         <div className="caption">
           <Eye />
-          {t("Sample preview", "Exemplo")}
+          {t("Sample preview", "Saldo de exemplo")}
           <select
             aria-label="Preview balance"
             value={example}

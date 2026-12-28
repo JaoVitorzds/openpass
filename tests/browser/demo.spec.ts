@@ -98,3 +98,37 @@ test("Brazilian Portuguese persists across navigation", async ({ page }) => {
   await page.getByText("Testar a demo").first().click();
   await expect(page.getByText("Salvo aqui")).toBeVisible();
 });
+test("profile leads to the selected card and returns to the same member", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("./demo/");
+  const click = (name: string) =>
+    page
+      .getByRole("button", { name, exact: true })
+      .filter({ visible: true })
+      .first()
+      .click();
+  const shot = async (name: string) => {
+    if (process.env.CAPTURE)
+      await page.screenshot({
+        path: "docs/" + name + (isMobile ? "-phone" : "") + ".png",
+      });
+  };
+  if (isMobile) await click("Menu");
+  await click("Português do Brasil");
+  await click("Clientes");
+  await page.evaluate(() => document.fonts.ready);
+  await shot("members");
+  await page.getByLabel("Buscar").fill("Noah");
+  await page.getByText("Noah Silva").click();
+  await shot("profile");
+  await click("Abrir caixa");
+  await expect(page.getByRole("heading", { name: "Noah Silva" })).toBeVisible();
+  await click("Adicionar carimbo");
+  await expect(page.locator(".pass")).toContainText("5 / 8");
+  await click("Back");
+  await expect(page.getByRole("heading", { name: "Noah Silva" })).toBeVisible();
+  await click("Ver cartão web");
+  await expect(page.locator(".pass")).toContainText("5 / 8");
+});

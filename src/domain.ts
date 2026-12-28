@@ -71,6 +71,14 @@ export type State = {
   orgName: string;
   role: string;
   operator: string;
+  members?: Pick<Member, "name" | "balance" | "code" | "active" | "id">[];
+  samples?: Member[];
+  team?: { name: string; id: string; role: string }[];
+  invitation?: string;
+  report?: { ready: boolean; expires?: string };
+  options?: Record<string, boolean>;
+  recovery?: string;
+  events?: Entry[];
   join: string;
   member?: Member;
   currency: string;
@@ -190,4 +198,41 @@ export function ink(color: string) {
     .map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
   const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return l <= 0.167 ? "#FFF6E3" : l <= 0.179 ? "#FFFFFF" : "#000000";
+}
+export function populate(s: State) {
+  if (!s.samples) {
+    s.samples = [
+      s.member!,
+      ...[
+        ["Noah Silva", 4],
+        ["Mia Santos", 8],
+        ["Theo Park", 2],
+      ].map(([label, n], i) => {
+        const id = "guest" + i,
+          code = "MC-0192743" + i;
+        return {
+          ...s.member!,
+          id,
+          code,
+          name: String(label),
+          balance: +n,
+          revision: +n,
+          events: Array.from({ length: +n }, (_, j) => ({
+            id: id + "-" + j,
+            kind: "credit",
+            store: "Downtown",
+            member: id,
+            reason: "Morning Club",
+            at: Date.now() - ((j + 1) * 2 + i) * 43200000,
+            by: "Ana Lima",
+            change: 1,
+            balance: +n - j,
+          })),
+        };
+      }),
+    ];
+  }
+  s.members = s.samples;
+  s.events = s.samples.flatMap((x) => x.events).sort((a, b) => b.at - a.at);
+  return s;
 }

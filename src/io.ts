@@ -1,4 +1,11 @@
-import { sample, apply, schema, type State, type Action } from "./domain";
+import {
+  sample,
+  populate,
+  apply,
+  schema,
+  type State,
+  type Action,
+} from "./domain";
 export type RequestData = Record<string, unknown>;
 export type Send = (op: string, data?: RequestData) => Promise<State>;
 export const api: Send = async (op, data = {}) => {
@@ -21,6 +28,7 @@ export function local(): Send {
     let s: State & { until?: number } = raw ? JSON.parse(raw) : sample();
     if ((s.until || 0) < Date.now() || op === "reset")
       s = { ...sample(), until: Date.now() + 86400000 };
+    populate(s);
     s.join = base + "?view=join";
     if (op === "draft") {
       if (s.version !== data.version)
@@ -28,14 +36,25 @@ export function local(): Send {
       s.design = schema.parse(data.design);
       s.version++;
     }
-    if (
-      op === "lookup" &&
-      data.code !== s.member?.code &&
-      data.code !== s.join.replace("join", "card")
-    )
-      throw Error("Unknown card");
-    if (op === "operate" && s.member && s.live)
-      s.member = apply(s.member, s.live, data.action as Action, s.operator);
+    if (op === "publish" && s.version === data.version) {
+      if (s.samples!.some((m) => m.balance > s.design.goal))
+        throw Error("Choose a goal at least as high as the largest balance");
+      s.live = s.design;
+    }
+    const example = new URLSearchParams(location.search).get("member");
+    const m = s.samples!.find((x) =>
+      op === "lookup"
+        ? x.code === data.code ||
+          base + "?view=card" + (x.id === "lia" ? "" : "&member=" + x.id) ===
+            data.code
+        : x.id ===
+          (data.member || (op === "load" ? example || "lia" : s.member?.id)),
+    );
+    if (!m) throw Error("Unknown card · Cartão desconhecido");
+    if (op === "operate" && s.live)
+      Object.assign(m, apply(m, s.live, data.action as Action, s.operator));
+    s.member = m;
+    populate(s);
     localStorage.setItem(key, JSON.stringify(s));
     return s;
   };

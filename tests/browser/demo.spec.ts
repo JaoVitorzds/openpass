@@ -214,3 +214,52 @@ test("settings: language, theme, nearby simulation and reset confirmation", asyn
   await page.locator(".preferences .danger").click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("landing preview stays on page and action arrows align in both languages", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("./");
+  const start = page.url();
+  for (const language of ["English", "Português do Brasil"]) {
+    await page.getByRole("button", { name: language }).click();
+    await page.evaluate(() => document.fonts.ready);
+    const preview = page.locator(isMobile ? "figure .pass" : "figure img");
+    await expect(preview).toBeVisible();
+    if (!isMobile) {
+      await expect(preview).toHaveAttribute(
+        "src",
+        language === "English" ? "./studio.png" : "./studio-pt.png",
+      );
+      await preview.evaluate((image: HTMLImageElement) => image.decode());
+    }
+    await preview.click();
+    await expect(page).toHaveURL(start);
+    const arrows = await page
+      .locator("#wallets .btn svg")
+      .evaluateAll((icons) =>
+        icons.map((icon) => {
+          const arrow = icon.getBoundingClientRect();
+          const button = icon.parentElement!.getBoundingClientRect();
+          return {
+            top: arrow.top,
+            offset:
+              arrow.top + arrow.height / 2 - button.top - button.height / 2,
+          };
+        }),
+      );
+    expect(arrows).toHaveLength(3);
+    for (const arrow of arrows) {
+      expect(Math.abs(arrow.offset)).toBeLessThan(1);
+      if (!isMobile)
+        expect(Math.abs(arrow.top - arrows[0].top)).toBeLessThan(1);
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.locator(".intro .primary").click();
+  await expect(page.getByText("Pular guia")).toBeVisible();
+});

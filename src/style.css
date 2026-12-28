@@ -972,3 +972,4 @@ aside .word svg {
     padding-inline: 16px;
   }
 }
+.languages{display:flex;align-items:center;gap:2px}.languages button,.bottom .languages button{gap:6px;padding:6px 8px;font-size:12px;border:1px solid transparent;min-height:44px}.languages button[aria-pressed=true]{background:var(--soft);border-color:var(--border)}.languages svg{border-radius:3px;box-shadow:0 0 0 1px #0001}

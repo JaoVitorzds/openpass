@@ -61,3 +61,85 @@
     padding: 44px 0;
   }
 }
+.home header {
+  flex-wrap: wrap;
+}
+.home .star {
+  border: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.home section small {
+  display: block;
+  margin-top: 16px;
+}
+.home section + section {
+  border-top: 1px solid var(--line);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px;
+  text-align: left;
+  margin: 52px auto 20px;
+}
+.steps svg {
+  width: 30px;
+  height: 30px;
+  color: #2445e5;
+  margin-bottom: 16px;
+}
+.steps p,
+.ai p,
+#how p,
+#install p {
+  font-size: 17px;
+}
+.home h2 {
+  margin-top: 14px;
+}
+.ai {
+  background: white;
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  max-width: 780px;
+  margin: 48px auto 0;
+}
+.ai code {
+  display: block;
+  text-align: left;
+  padding: 18px;
+  background: var(--bg);
+  margin-bottom: 20px;
+}
+.home .word {
+  width: auto;
+}
+@media (max-width: 800px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .home header {
+    height: auto;
+    padding: 10px 0;
+  }
+  .home header > .btn {
+    font-size: 13px;
+  }
+  .home .word {
+    font-size: 20px;
+  }
+  .home h2 {
+    font-size: 31px;
+  }
+  .home .ai {
+    padding: 18px;
+  }
+}

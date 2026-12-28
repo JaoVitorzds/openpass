@@ -16,7 +16,6 @@ import {
   ChevronDown,
   ArrowLeft,
   X,
-  Languages,
 } from "lucide-react";
 import { Mark, Logo, paint, Apple, Compact, reward, type T } from "./Card";
 import {
@@ -27,6 +26,7 @@ import {
   type Member,
 } from "./domain";
 import { local, type Send, type RequestData } from "./io";
+import { Language, portuguese } from "./Language";
 import { Studio } from "./Studio";
 import { Checkout, Events, Lookup, Modal } from "./Checkout";
 import { QRCodeSVG } from "qrcode.react";
@@ -82,7 +82,7 @@ export function App({
     [busy, wait] = useState(false),
     [saving, status] = useState(""),
     [tick, retry] = useState(0);
-  const [pt, lang] = useState(localStorage.getItem("op-lang") === "pt"),
+  const [pt, lang] = useState(portuguese),
     [dark, theme] = useState(localStorage.getItem("op-dark") === "1");
   const t: T = (a, b) => (pt ? b : a),
     locked = useRef(false),
@@ -173,12 +173,7 @@ export function App({
     return () => clearInterval(timer);
   }, [page, s.id]);
   const panel = { s, t, go, page, call, busy };
-  const toggle = (
-    <button aria-label="Language" onClick={() => lang(!pt)}>
-      <Languages />
-      {pt ? "EN" : "PT"}
-    </button>
-  );
+  const toggle = <Language pt={pt} set={lang} />;
   const back = (
     <button aria-label="Back" onClick={() => go(editOK ? "studio" : "scan")}>
       <ArrowLeft />

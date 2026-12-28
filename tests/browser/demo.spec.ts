@@ -18,7 +18,7 @@ test("coffee, enrollment, QR, storage and isolation", async ({
       await page.screenshot({ path: "docs/" + file + ".png" });
   };
   await page.goto("./");
-  await page.getByRole("link", { name: "Try the demo" }).click();
+  await page.getByRole("link", { name: "Try the demo" }).first().click();
   await expect(page.getByText("Saved locally")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   if (!isMobile) {
@@ -90,4 +90,11 @@ test("coffee, enrollment, QR, storage and isolation", async ({
   await expect(page.locator(".pass")).toContainText("7 / 8");
   await expect(second.locator(".pass")).toContainText("8 / 8");
   await second.close();
+});
+
+test("Brazilian Portuguese persists across navigation", async ({ page }) => {
+  await page.goto("./");
+  await page.getByRole("button", { name: "Português do Brasil" }).click();
+  await page.getByText("Testar a demo").first().click();
+  await expect(page.getByText("Salvo aqui")).toBeVisible();
 });

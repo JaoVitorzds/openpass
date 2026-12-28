@@ -1,15 +1,34 @@
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  Star,
+  ArrowRight,
+  Download,
+  ScanLine,
+  Paintbrush,
+  Gift,
+  BookOpen,
+  Copy,
+  Check,
+} from "lucide-react";
 import { useState } from "react";
 import { Mark } from "../src/Card";
+import { Language, portuguese } from "../src/Language";
 import "@fontsource-variable/inter/index.css";
 import "../src/style.css";
 import "./home.css";
 const source = (import.meta as unknown as { env: { SOURCE: string } }).env
   .SOURCE;
 function Home() {
-  const [pt, set] = useState(false),
+  const [pt, set] = useState(portuguese),
+    [copied, copy] = useState(false),
     t = (a: string, b: string) => (pt ? b : a);
+  document.documentElement.lang = pt ? "pt-BR" : "en";
+  const guide = source + "/blob/HEAD/docs/blueprint.md";
+  const prompt =
+    t(
+      "Read this product specification and design an independent loyalty system from scratch. Use your own code and artwork. Ask me for my brand and goals, then implement and test the web card first. ",
+      "Leia esta especificação e crie um sistema de fidelidade independente do zero. Use código e arte próprios. Pergunte sobre minha marca e minhas metas, depois implemente e teste primeiro o cartão web. ",
+    ) + guide;
   return (
     <main className="home">
       <header>
@@ -17,14 +36,14 @@ function Home() {
           <Mark />
           OpenPass
         </div>
-        <button onClick={() => set(!pt)}>{pt ? "EN" : "PT"}</button>
+        <Language {...{ pt, set }} />
         <a className="btn" href="#install">
           {t("Self-host", "Instalar")}
         </a>
         {source && (
-          <a className="btn" href={source}>
-            {t("View on GitHub", "Ver no GitHub")}
-            <ArrowUpRight />
+          <a className="btn star" href={source}>
+            <Star />
+            {t("Star on GitHub", "Dar estrela no GitHub")}
           </a>
         )}
       </header>
@@ -36,31 +55,138 @@ function Home() {
         </h1>
         <p>
           {t(
-            "Design a card, share a QR code and reward regulars from your browser. Run it all on your own server.",
-            "Crie seu cartão, compartilhe um QR e recompense seus clientes pelo navegador. Tudo no seu servidor.",
+            "Create a loyalty card, share a QR code and reward regulars from your browser. Free to run on your own server.",
+            "Crie um cartão de fidelidade, compartilhe um QR e recompense seus clientes pelo navegador. Grátis para instalar no seu servidor.",
           )}
         </p>
-        <a className="btn primary" href="./demo/">
-          {t("Try the demo", "Testar a demo")}
-          <ArrowRight />
-        </a>
+        <div className="actions">
+          <a className="btn primary" href="./demo/">
+            {t("Try the demo", "Testar a demo")}
+            <ArrowRight />
+          </a>
+          <a className="btn" href="#how">
+            {t("How it works", "Como funciona")}
+          </a>
+        </div>
+        <small>
+          {t(
+            "No signup or download · 60 seconds",
+            "Sem cadastro ou download · 60 segundos",
+          )}
+        </small>
       </section>
       <a href="./demo/">
         <img src="./studio.png" alt="OpenPass Card Studio" />
       </a>
-      <section id="install">
-        <h2>{t("Self-host OpenPass", "Instale o OpenPass")}</h2>
+      <section id="how">
+        <h2>
+          {t(
+            "From the first stamp to a free coffee",
+            "Do primeiro carimbo ao café grátis",
+          )}
+        </h2>
+        <div className="steps">
+          {[Paintbrush, ScanLine, Gift].map((Icon, i) => (
+            <article key={i}>
+              <Icon />
+              <h3>
+                {
+                  [
+                    t("Design your card", "Personalize o cartão"),
+                    t("Share one link", "Compartilhe um link"),
+                    t("Reward a regular", "Entregue a recompensa"),
+                  ][i]
+                }
+              </h3>
+              <p>
+                {
+                  [
+                    t(
+                      "Change the colors, logo and goal. Switch between Apple and Google layouts. A draft keeps published rules intact.",
+                      "Troque cor, logo e meta. Compare os layouts da Apple e do Google. O rascunho preserva as regras publicadas.",
+                    ),
+                    t(
+                      "The shop QR opens enrollment. Each customer gets a private web card with a separate code. Native wallets require issuer credentials.",
+                      "O QR da loja abre a adesão. Cada cliente recebe um cartão web privado com outro código. As carteiras nativas exigem credenciais do emissor.",
+                    ),
+                    t(
+                      "Try the checkout with Lia. Add the eighth stamp, confirm redemption and check the receipt. Scanning alone never earns points.",
+                      "Teste o caixa com Lia. Adicione o oitavo carimbo, confirme o resgate e confira o comprovante. Ler o código sozinho não gera pontos.",
+                    ),
+                  ][i]
+                }
+              </p>
+            </article>
+          ))}
+        </div>
+        <a href="./demo/" className="btn primary">
+          {t("Try the demo", "Testar a demo")}
+          <ArrowRight />
+        </a>
         <p>
           {t(
-            "The interactive preview stores fictional data on this device only. The full installation uses your own database. Web cards work without Apple or Google accounts.",
-            "A demo usa dados fictícios neste aparelho. A instalação completa usa seu banco de dados. O cartão web dispensa credenciais da Apple e do Google.",
+            "The preview only uses fictional data in this browser. Reset it anytime. Each device starts its own demo.",
+            "A prévia usa dados fictícios neste navegador. Reinicie quando quiser. Cada aparelho começa uma demo independente.",
+          )}
+        </p>
+      </section>
+      <section id="install">
+        <b>{t("SELF-HOST", "INSTALAÇÃO")}</b>
+        <h2>{t("Run your own OpenPass", "Tenha seu próprio OpenPass")}</h2>
+        <p>
+          {t(
+            "Keep your brand, data and credentials on your server. You can download the source directly or fork the project.",
+            "Sua marca, dados e credenciais ficam no seu servidor. Baixe o código direto ou faça um fork do projeto.",
           )}
         </p>
         {source && (
-          <a className="btn primary" href={source + "#installation"}>
-            {t("Installation guide", "Guia de instalação")}
-            <ArrowUpRight />
-          </a>
+          <>
+            <div className="actions">
+              <a className="btn primary" href={source + "/archive/HEAD.zip"}>
+                <Download />
+                {t("Download ZIP", "Baixar ZIP")}
+              </a>
+              <a className="btn" href={source + "#installation"}>
+                <BookOpen />
+                {t("Installation guide", "Guia de instalação")}
+              </a>
+              <a className="btn" href={source}>
+                {t("View on GitHub", "Ver no GitHub")}
+              </a>
+            </div>
+            <p>
+              {t(
+                "Like the project? Open GitHub and click Star to bookmark it.",
+                "Gostou? Abra o GitHub e clique em Star para salvar o projeto.",
+              )}
+            </p>
+            <article className="ai">
+              <h3>{t("Build from scratch with AI", "Crie do zero com IA")}</h3>
+              <p>
+                {t(
+                  "Share the blueprint with your assistant. It explains the flows, data model and acceptance tests independently of the code.",
+                  "Compartilhe o guia com sua IA. Ele explica fluxos, modelo de dados e testes sem depender do código.",
+                )}
+              </p>
+              <code>{prompt}</code>
+              <div className="actions">
+                <button
+                  className="primary"
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(prompt);
+                    copy(true);
+                    setTimeout(() => copy(false), 2000);
+                  }}
+                >
+                  {copied ? <Check /> : <Copy />}
+                  {copied
+                    ? t("Copied", "Copiado")
+                    : t("Copy prompt", "Copiar prompt")}
+                </button>
+                <a href={guide}>{t("Read blueprint", "Ler guia")}</a>
+              </div>
+            </article>
+          </>
         )}
       </section>
     </main>

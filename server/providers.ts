@@ -256,6 +256,14 @@ export function googlePayload(p: Pass, issuer: string, logo: string) {
       accountId: p.code,
       barcode: { type: "QR_CODE", value: p.qr, alternateText: p.code },
       loyaltyPoints: { label: d.name, balance: { int: p.balance } },
+      messages: [
+        {
+          id: "program-progress",
+          header: d.name,
+          body: proximity(p),
+          messageType: "TEXT",
+        },
+      ],
       textModulesData: [
         { id: "progress", header: d.reward, body: proximity(p) },
       ],

@@ -85,6 +85,13 @@ export type State = {
   apple?: boolean;
   google?: boolean;
   stores: string[];
+  branches?: {
+    name: string;
+    address: string;
+    zone: string;
+    latitude?: number;
+    longitude?: number;
+  }[];
   programs: { id: string; design: Design }[];
   orgs: { id: string; name: string }[];
 };
@@ -132,7 +139,12 @@ export function apply(
     balance -= last.change;
   } else if (a.kind === "expire") balance = 0;
   else balance -= a.amount;
-  if (!Number.isSafeInteger(balance) || balance < 0 || a.amount < 0)
+  if (
+    !Number.isSafeInteger(balance) ||
+    balance < 0 ||
+    balance > d.goal ||
+    a.amount < 0
+  )
     throw Error("Invalid amount");
   const e = {
     ...a,

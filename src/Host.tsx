@@ -485,7 +485,52 @@ function Tools({ s, t, page, go, call, busy }: Panel) {
           </details>
           <details>
             <summary>{t("Stores", "Filiais")}</summary>
-            <p>{s.stores.join(" · ")}</p>
+            {s.branches?.map((b) => (
+              <details key={b.name}>
+                <summary>
+                  {b.name} · {b.zone}
+                </summary>
+                <form
+                  className="stack"
+                  onSubmit={(e) =>
+                    call("branch", { replace: true, store: store(fields(e)) })
+                  }
+                >
+                  <input type="hidden" name="store" value={b.name} />
+                  {input(
+                    "address",
+                    t("Address", "Endereço"),
+                    "text",
+                    b.address,
+                    false,
+                  )}
+                  {input(
+                    "zone",
+                    t("Time zone", "Fuso horário"),
+                    "text",
+                    b.zone,
+                  )}
+                  {input(
+                    "lat",
+                    "Latitude",
+                    "number",
+                    String(b.latitude ?? ""),
+                    false,
+                  )}
+                  {input(
+                    "lng",
+                    "Longitude",
+                    "number",
+                    String(b.longitude ?? ""),
+                    false,
+                  )}
+                  <button className="primary" disabled={busy}>
+                    {t("Save location", "Salvar localização")}
+                  </button>
+                </form>
+              </details>
+            ))}
+            <h3>{t("New branch", "Nova filial")}</h3>
             <form
               className="stack"
               onSubmit={(e) => call("branch", { store: store(fields(e)) })}

@@ -165,7 +165,13 @@ export async function service(
     owner = role === "owner";
   const exec = async (q: string, ...v: unknown[]) =>
     (await db.query(q, v)).rows;
-  const o = (await exec("SELECT * FROM org WHERE id=$1 FOR SHARE", org.id))[0];
+  const o = (
+    await exec(
+      "SELECT * FROM org WHERE id=$1 " +
+        (["branch", "wallet"].includes(op) ? "FOR UPDATE" : "FOR SHARE"),
+      org.id,
+    )
+  )[0];
   let id = b.program;
   if (op === "new") {
     check(edit);
@@ -322,13 +328,29 @@ export async function service(
   if (op === "branch") {
     check(manage);
     const next = branch.parse(b.store);
-    check(!stores.some((v) => v.name === next.name) && stores.length < 10);
-    stores.push(next);
+    const index = stores.findIndex((v) => v.name === next.name);
+    if (index === -1) {
+      check(stores.length < 10, "Maximum 10 stores");
+      stores.push(next);
+    } else {
+      check(b.replace === true, "Store name already in use");
+      stores[index] = next;
+    }
     await exec(
       "UPDATE org SET stores=$2 WHERE id=$1",
       o.id,
       JSON.stringify(stores),
     );
+  }
+  if (op === "branch") {
+    await exec("UPDATE member SET updated=$1 WHERE org=$2", Date.now(), o.id);
+    for (const target of ["apple", "google"])
+      if (o.options[target])
+        await exec(
+          "INSERT INTO outbox(org,program,member,revision,target) SELECT org,program,id,revision,$2 FROM member WHERE org=$1",
+          o.id,
+          target,
+        );
   }
   let report;
   if (op === "wallet") {
@@ -395,11 +417,14 @@ export async function service(
   };
   return {
     ...state,
+    branches: manage ? stores : undefined,
     invitation,
     team,
     events,
     members,
     report,
-    options: manage ? o.options : undefined,
+    options: manage
+      ? o.options
+      : { apple: !!o.options.apple, google: !!o.options.google },
   } as State;
 }

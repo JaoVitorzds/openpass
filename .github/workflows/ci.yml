@@ -20,7 +20,7 @@ jobs:
       - run: |
           pnpm exec vite preview showcase --port 4173 &
           sleep 3
-          pnpm exec playwright test demo
+          pnpm exec playwright test demo fork
       - name: Clean installation with throwaway settings
         run: |
           node setup.mjs
@@ -40,4 +40,5 @@ jobs:
           docker compose restart db web
           curl -fsS --retry 12 --retry-all-errors --retry-delay 3 http://localhost:3000/health
           test "$(docker compose exec -T db psql -U openpass -d openpass -Atc 'SELECT COUNT(*) FROM ledger')" = 9
+
 

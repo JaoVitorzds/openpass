@@ -23,3 +23,14 @@ playwright-report/
 .local/
 coverage/
 .git
+*.csr
+*.der
+*.p8
+*.jks
+*.bak
+*.backup
+*.csv
+apple.json
+google.json
+webhook.json
+*service-account*.json

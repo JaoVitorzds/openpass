@@ -1,0 +1,13 @@
+# Google Wallet
+
+1. Complete [issuer onboarding](https://developers.google.com/wallet/retail/loyalty-cards/getting-started/issuer-onboarding) manually. Record the numeric issuer ID. Demo mode may limit who can save passes. Add test users before requesting publishing access.
+2. In Google Cloud create a project, enable Google Wallet API and create a dedicated service account with a private key. Grant the service account access to the issuer in the Wallet console. Keep credentials off the client and out of source control.
+3. Configure HTTPS. In Settings → Management → Wallets & webhooks find the private organization directory. Place google.json there. Use the downloaded service account JSON and add two string fields, `issuer` containing your numeric ID and `logo` containing your own publicly accessible HTTPS logo URL. Place the official localized button image at google-badge.png. Follow the [branding rules](https://developers.google.com/wallet/retail/loyalty-cards/resources/brand-guidelines). Mount read-only. Check local configuration and enable Google.
+4. Test enrollment on Android. The server creates a LoyaltyClass per program and LoyaltyObject per member, updates existing resources and signs the save JWT. Confirm the official save page. Check the barcode, balance and program after a second purchase, redemption and reissue. Confirm that only one membership exists. See [web issuance](https://developers.google.com/wallet/retail/loyalty-cards/web).
+5. Internet access to Google OAuth, Wallet API, the save page and the logo is required. Rotate service account keys by mounting a replacement and verifying it before revoking the old key. Complete the provider's publishing review before distributing to customers.
+
+Merchant locations are provided as coordinates. Current progress is a text module. Google controls nearby notifications. There is no arbitrary arrival push or campaign sender in this preview. Review [notification rules](https://developers.google.com/wallet/retail/loyalty-cards/use-cases/trigger-push-notifications). Contract tests simulate the provider and cannot establish Android acceptance.
+
+## Português
+
+Cadastre a empresa emissora no portal, habilite a API no Google Cloud, crie a conta de serviço e autorize seu e-mail no console do emissor. Guarde o JSON apenas no servidor. Acrescente issuer como texto e logo como URL pública HTTPS. Monte google.json e google-badge.png na pasta indicada em Configurações → Gestão → Carteiras e webhooks. Use o botão oficial. Teste e ative o provedor. Inclua uma conta de teste autorizada, abra a adesão no Android, adicione à carteira e confira o saldo após uma compra. Solicite a liberação para produção no portal. A localização não garante uma notificação ao chegar.

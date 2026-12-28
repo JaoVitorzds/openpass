@@ -350,7 +350,12 @@ export function Checkout({
             </button>
           </details>
         )}
-        {m.sync && m.sync !== "accepted" && (
+        {m.sync && (!permitted(s.role, "edit") || m.sync === "pending") && (
+          <small>
+            {t("Wallet sync pending", "Atualização da carteira pendente")}
+          </small>
+        )}
+        {m.sync === "failed" && permitted(s.role, "edit") && (
           <button onClick={retry}>
             {t(
               "Sync pending · Retry",

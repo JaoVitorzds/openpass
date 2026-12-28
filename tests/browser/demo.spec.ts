@@ -181,3 +181,34 @@ test("shop QR, NFC instructions and cashier entry", async ({
   await page.getByText("Lia Costa").click();
   await shot("checkout");
 });
+test("settings: language, theme, nearby simulation and reset confirmation", async ({
+  page,
+  isMobile,
+}) => {
+  const click = (name: string) =>
+    page
+      .getByRole("button", { name, exact: true })
+      .filter({ visible: true })
+      .first()
+      .click({ timeout: 6000 });
+  await page.goto("./demo/?view=settings");
+  await click("Português do Brasil");
+  await page.evaluate(() => document.fonts.ready);
+  if (process.env.CAPTURE)
+    await page.screenshot({
+      path: "docs/settings" + (isMobile ? "-phone" : "") + ".png",
+    });
+  await click("Escuro");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Escuro" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await click("Carteiras");
+  await expect(page.getByText(/Falta 1 carimbo/)).toBeVisible();
+  await page.getByRole("slider").fill("8");
+  await expect(page.getByText("Café grátis disponível")).toBeVisible();
+  await click("Demo e ajuda");
+  await page.locator(".preferences .danger").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});

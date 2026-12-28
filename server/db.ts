@@ -29,14 +29,12 @@ export function auth() {
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, token }) => {
         if (process.env.SMTP_URL)
-          await nodemailer
-            .createTransport(process.env.SMTP_URL)
-            .sendMail({
-              from: process.env.MAIL_FROM,
-              to: user.email,
-              subject: "OpenPass",
-              text: url + "/#reset=" + token,
-            });
+          await nodemailer.createTransport(process.env.SMTP_URL).sendMail({
+            from: process.env.MAIL_FROM,
+            to: user.email,
+            subject: "OpenPass",
+            text: url + "/#reset=" + token,
+          });
       },
     },
     rateLimit: { enabled: true },

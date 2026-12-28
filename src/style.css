@@ -1860,3 +1860,273 @@ summary {
     height: 110mm;
   }
 }
+.preferences {
+  gap: 18px;
+}
+.preferences > .tabs {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+.prefsBox {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  gap: 20px;
+  background: var(--surface);
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.prefLine,
+.prefInfo,
+.choiceName,
+.walletLine,
+.nearby {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.prefLine {
+  flex-direction: row;
+  justify-content: space-between;
+}
+.prefInfo h3 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.prefInfo p,
+.nearby p {
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 14px;
+}
+.prefInfo .tile,
+.prefGlyph,
+.nearby .tile {
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.prefGlyph {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.themeChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-left: 58px;
+}
+.themeChoices button {
+  display: block;
+  text-align: left;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.themeChoices [aria-pressed="true"] {
+  border-color: transparent;
+  outline: 2px solid #3355ee;
+}
+.choiceName {
+  padding: 12px 9px 7px;
+  font-size: 14px;
+  font-weight: 640;
+  gap: 8px;
+}
+.choiceName > i {
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+}
+.choiceName > i:has(svg) {
+  background: #2445e5;
+  border: none;
+  color: white;
+}
+.choiceName > i svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+.miniUI {
+  display: grid;
+  height: 119px;
+  border-radius: 10px;
+  overflow: hidden;
+  grid-template-columns: 22% 31% 1fr;
+  --surface: white;
+  background: var(--surface);
+  color: #212128;
+  border: 1px solid #0001;
+}
+.miniUI.night {
+  --surface: #252527;
+  color: #f1f1f3;
+}
+.miniUI .rail,
+.miniUI .controls {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: 0 16%;
+  border-right: 1px solid #9992;
+}
+.miniUI i,
+.miniUI b {
+  height: 4px;
+  display: block;
+  border-radius: 8px;
+  background: currentColor;
+  opacity: 0.15;
+}
+.miniUI b {
+  opacity: 0.7;
+  height: 6px;
+  width: 76%;
+}
+.miniUI .rail svg {
+  width: 24px;
+}
+.miniUI .controls span {
+  display: flex;
+  gap: 4px;
+}
+.miniUI .controls span i {
+  height: 9px;
+  width: 9px;
+  opacity: 1;
+}
+.samplePass {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#8885 1px, transparent 1px) center/10px 10px,
+    #f6f6f7;
+}
+.night .samplePass {
+  background-color: #171719;
+}
+.samplePass > span {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  color: var(--cream);
+  background: var(--card);
+  width: 63px;
+  height: 88px;
+  border-radius: 8px;
+}
+.samplePass .logo {
+  width: 35px;
+  max-height: 34px;
+  object-fit: contain;
+}
+.samplePass i {
+  width: 40px;
+  opacity: 0.84;
+}
+.samplePass i:last-child {
+  width: 25px;
+  opacity: 0.48;
+}
+.outlined {
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.prefLine > button {
+  flex: none;
+}
+.danger {
+  color: #bc3b2d;
+}
+.dark .danger {
+  color: #ff9784;
+}
+.walletLine {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  justify-content: space-between;
+}
+.nearby {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 12px;
+}
+.preferences input[type="range"] {
+  accent-color: #2445e5;
+  padding: 0;
+}
+.preferences > details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+}
+.preferences > details summary:after {
+  content: "+";
+  font-size: 22px;
+}
+.preferences > details[open] summary:after {
+  content: "−";
+}
+@media (max-width: 780px) {
+  .prefsBox {
+    padding: 18px;
+  }
+  .prefLine {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .themeChoices {
+    gap: 12px;
+    margin: 0;
+  }
+  .miniUI {
+    height: 91px;
+  }
+  .miniUI .rail,
+  .miniUI .controls {
+    gap: 6px;
+  }
+  .miniUI .rail svg {
+    width: 16px;
+  }
+  .samplePass > span {
+    transform: scale(0.77);
+    width: 54px;
+  }
+  .miniUI .controls span i {
+    width: 4px;
+    height: 5px;
+  }
+  .choiceName {
+    padding: 10px 3px 5px;
+  }
+  .prefInfo {
+    gap: 12px;
+  }
+  .prefsBox .languages {
+    align-self: start;
+  }
+  .preferences > .tabs {
+    gap: 2px;
+  }
+  .preferences > .tabs button {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .preferences {
+    gap: 14px;
+  }
+  .choiceName > svg {
+    width: 16px;
+  }
+}

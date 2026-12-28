@@ -47,28 +47,8 @@ async function config(org: string, provider: string) {
   return JSON.parse((await file(org, provider + ".json")).toString());
 }
 export const token = (p: Pass) => digest("apple:" + p.org + ":" + p.id);
-export function proximity(p: Pass) {
-  const left = p.live.goal - p.balance,
-    pt = p.language === "pt";
-  const reward =
-    p.live.reward === "Free coffee" && pt ? "Café grátis" : p.live.reward;
-  const unit =
-    p.live.mode === "points"
-      ? ["point", "ponto"]
-      : p.live.mode === "stamps"
-        ? ["stamp", "carimbo"]
-        : ["visit", "visita"];
-  if (left <= 0) return pt ? reward + " disponível" : reward + " unlocked";
-  return pt
-    ? (left === 1 ? "Falta " : "Faltam ") +
-        left +
-        " " +
-        unit[1] +
-        (left === 1 ? "" : "s") +
-        " para ganhar " +
-        reward
-    : left + " " + unit[0] + (left === 1 ? "" : "s") + " to earn " + reward;
-}
+import { proximity } from "../src/progress";
+export { proximity };
 export const locations = (p: Pass) =>
   p.stores
     .flatMap((x) =>

@@ -29,6 +29,7 @@ import { local, type Send, type RequestData } from "./io";
 import { Language, portuguese } from "./Language";
 import { Guide, tourKey, WalletHelp } from "./Guide";
 import { GraduationCap, WalletCards } from "lucide-react";
+import { Preferences } from "./Preferences";
 import { Directory } from "./Directory";
 import { Studio } from "./Studio";
 import { Checkout, Events, Modal } from "./Checkout";
@@ -513,7 +514,7 @@ export function App({
                   </button>
                 </>
               )}
-              {page !== "studio" && (
+              {page !== "studio" && page !== "settings" && (
                 <div className="row">
                   {demo && <small className="badge">Demo</small>}
                   {toggle}
@@ -549,6 +550,17 @@ export function App({
                     <Directory key={page} {...panel} demo={demo} />
                     {!demo && page === "members" && extra?.(panel)}
                   </>
+                ) : page === "settings" ? (
+                  <Preferences
+                    {...panel}
+                    {...{ demo, dark, theme, toggle }}
+                    reset={() => show("reset")}
+                    start={() => {
+                      go("studio");
+                      guide(0);
+                    }}
+                    admin={extra?.(panel)}
+                  />
                 ) : page === "share" ? (
                   <Share {...panel} demo={demo} />
                 ) : page === "scan" ? (
@@ -583,18 +595,6 @@ export function App({
                         </div>
                         <Compact d={live} n={s.member?.balance || 0} />
                       </div>
-                    )}
-                    {page === "settings" && (
-                      <>
-                        {notice}
-                        {toggle}
-                        <button onClick={() => theme(!dark)}>
-                          {t("Switch theme", "Trocar tema")}
-                        </button>
-                        <button onClick={() => show("reset")}>
-                          {t("Reset demo", "Reiniciar demo")}
-                        </button>
-                      </>
                     )}
                   </>
                 )}

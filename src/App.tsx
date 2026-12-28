@@ -31,7 +31,9 @@ import { Guide, tourKey, WalletHelp } from "./Guide";
 import { GraduationCap, WalletCards } from "lucide-react";
 import { Directory } from "./Directory";
 import { Studio } from "./Studio";
-import { Checkout, Events, Lookup, Modal } from "./Checkout";
+import { Checkout, Events, Modal } from "./Checkout";
+import { Share, Register } from "./Share";
+import { QrCode } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 export type Panel = {
   s: State;
@@ -108,7 +110,9 @@ export function App({
   const live = demo && page === "join" ? d : s.live || d,
     member = s.member,
     editOK = permitted(s.role, "edit"),
-    different = JSON.stringify(live) !== JSON.stringify(d);
+    different =
+      JSON.stringify(schema.safeParse(live).data) !==
+      JSON.stringify(schema.safeParse(d).data);
   const qr = demo
     ? s.join.replace("?view=join", "?view=card")
     : s.live
@@ -150,7 +154,10 @@ export function App({
     }
   };
   useEffect(() => {
-    if (JSON.stringify(s.design) === JSON.stringify(d)) {
+    if (
+      JSON.stringify(schema.parse(s.design)) ===
+      JSON.stringify(schema.safeParse(d).data)
+    ) {
       status("");
       return;
     }
@@ -222,6 +229,7 @@ export function App({
     ["members", t("Members", "Clientes"), Users],
     ["scan", t("Scanner", "Caixa"), ScanLine],
     ["activity", activity, ChartNoAxesColumn],
+    ["share", t("Shop QR & NFC", "QR da loja e NFC"), QrCode],
     ["settings", t("Settings", "Configurações"), Settings],
   ] as const;
   const navbutton = ([key, title, Icon]: (typeof nav)[number]) => (
@@ -299,6 +307,12 @@ export function App({
             openCard(member)
           ) : (
             <>
+              {demo && (
+                <button onClick={() => go("share")}>
+                  <QrCode />
+                  {t("Shop QR & NFC", "QR da loja e NFC")}
+                </button>
+              )}
               <Compact d={live} n={0} />
               <h1>{live.name}</h1>
               <h2>
@@ -368,7 +382,7 @@ export function App({
             </button>
             <nav>
               {nav
-                .slice(0, 6)
+                .slice(0, 7)
                 .filter((x) => editOK || x[0] === "scan")
                 .map(navbutton)}
             </nav>
@@ -390,7 +404,7 @@ export function App({
                   {t("Quick tour", "Guia rápido")}
                 </button>
               )}
-              {navbutton(nav[6])}
+              {navbutton(nav[7])}
               {demo && (
                 <button onClick={() => show("reset")}>
                   <RotateCcw />
@@ -423,6 +437,16 @@ export function App({
                 <button onClick={() => go("programs")}>{programs}</button> /{" "}
                 <b>{page === "studio" ? d.name : live.name}</b>
               </div>
+              {demo && page === "studio" && (
+                <button
+                  className="tourBtn"
+                  title={t("Tutorial", "Tutorial")}
+                  onClick={() => guide(0)}
+                >
+                  <GraduationCap />
+                  <span>Tutorial</span>
+                </button>
+              )}
               {page === "studio" && (
                 <>
                   {different && demo && (
@@ -510,27 +534,10 @@ export function App({
                     <Directory key={page} {...panel} demo={demo} />
                     {!demo && page === "members" && extra?.(panel)}
                   </>
+                ) : page === "share" ? (
+                  <Share {...panel} demo={demo} />
                 ) : page === "scan" ? (
-                  <>
-                    <p>
-                      {t(
-                        "Read the QR on a member card or type the code beneath it. Looking up a card does not change its balance.",
-                        "Leia o QR do cartão do cliente ou digite o código abaixo dele. Consultar não muda o saldo.",
-                      )}
-                    </p>
-                    <Lookup
-                      t={t}
-                      lookup={async (code) => {
-                        if (await call("lookup", { code })) go("checkout");
-                      }}
-                    />
-                    {demo && (
-                      <button onClick={checkout}>
-                        {t("Try sample", "Usar exemplo")} · Lia Costa ·
-                        MC-03842157
-                      </button>
-                    )}
-                  </>
+                  <Register {...panel} demo={demo} />
                 ) : !demo ? (
                   extra?.(panel)
                 ) : (
@@ -671,7 +678,7 @@ export function App({
                 disabled={busy}
                 onClick={async () => {
                   if (await call("publish", { version: s.version }))
-                    go("programs");
+                    go(demo ? "programs" : "share");
                 }}
               >
                 {demo

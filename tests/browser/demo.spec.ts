@@ -156,3 +156,28 @@ test("guided tour and first visit", async ({ page }) => {
   await expect(page.getByText("Saved locally")).toBeVisible();
   await expect(page.getByText("Skip tour")).toHaveCount(0);
 });
+test("shop QR, NFC instructions and cashier entry", async ({
+  page,
+  isMobile,
+  baseURL,
+}) => {
+  await page.goto("./demo/?view=share");
+  const shot = async (name: string) => {
+    if (process.env.CAPTURE)
+      await page.screenshot({
+        path: "docs/" + name + (isMobile ? "-phone" : "") + ".png",
+        fullPage: true,
+      });
+  };
+  const png = PNG.sync.read(await page.locator(".poster>svg").screenshot());
+  expect(
+    jsQR(new Uint8ClampedArray(png.data), png.width, png.height)?.data,
+  ).toBe(new URL("demo/?view=join", baseURL).href);
+  await expect(page.getByText("Use an NFC tag")).toBeVisible();
+  await shot("shop");
+  if (isMobile) await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByRole("button", { name: "Scanner", exact: true }).click();
+  await shot("register");
+  await page.getByText("Lia Costa").click();
+  await shot("checkout");
+});

@@ -142,7 +142,7 @@ export function Lookup({ t, lookup }: { t: T; lookup: (v: string) => void }) {
     >
       <label>
         {t("Member code", "Código do cliente")}
-        <input required name="code" />
+        <input placeholder="MC-03842157" required name="code" />
       </label>
       <button className="primary">{t("Find card", "Buscar cartão")}</button>
       <button
@@ -238,155 +238,167 @@ export function Checkout({
         <button aria-label="Back" onClick={exit}>
           <ArrowLeft />
         </button>
-        <h3>Scanner</h3>
+        <h3>{t("Checkout", "Caixa")}</h3>
         {demo && <b className="badge">Demo</b>}
       </header>
-      <div className="merchant">
-        <span className="tile" style={paint(d)}>
-          <Logo d={d} />
-        </span>
-        {d.brand}
-      </div>
-      <h1>{m.name}</h1>
-      <p>
-        {d.name} · {m.code}
-      </p>
-      <div className={full ? "burst" : ""}>
-        <Compact d={d} n={n} />
-      </div>
-      <div aria-live="polite">
-        <h2>
-          {receipt ? (
-            <CircleCheck color="#168136" />
-          ) : full ? (
-            <Sparkles fill="#2445E5" color="#2445E5" />
-          ) : null}
-          {title}
-        </h2>
-        {receipt ? (
-          <p>
-            {t("New cycle started", "Novo ciclo iniciado")} · #
-            {m.events[0].id.slice(0, 8)}
-          </p>
-        ) : (
-          <p>
-            {full
-              ? t("Confirm the reward with ", "Confirme o resgate com ") +
-                m.name
-              : demo
-                ? t(
-                    "Add a stamp for this sample purchase.",
-                    "Carimbe esta compra de exemplo.",
-                  )
-                : t("Confirm this purchase.", "Confirme a compra.")}
-          </p>
-        )}
-      </div>
-      {demo && JSON.stringify(s.live) !== JSON.stringify(s.design) && (
-        <small>
-          {t(
-            "Using published rules · draft pending",
-            "Regras publicadas · há um rascunho",
-          )}
-        </small>
-      )}
-      {points && !full && (
-        <label>
-          {s.currency} · {t("minor units", "centavos")}
-          <input
-            type="number"
-            min={1}
-            value={amount}
-            onChange={(e) => value(+e.target.value)}
-          />
-        </label>
-      )}
-      {s.stores.length > 1 && (
-        <select
-          aria-label="Store"
-          value={store}
-          onChange={(e) => shop(e.target.value)}
-        >
-          {s.stores.map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-      )}
-      <div className="row">
-        <b>{t("Recent activity", "Últimas atividades")}</b>
-        {!receipt && (
-          <button onClick={history}>{t("View activity", "Ver extrato")}</button>
-        )}
-      </div>
-      <Events events={m.events.slice(0, 2)} t={t} mini />
-      {!demo && permitted(s.role, "edit") && (
-        <details>
-          <summary>{t("Adjustments", "Ajustes")}</summary>
-          <button
-            disabled={busy}
-            onClick={() => {
-              value(1);
-              submit("reverse");
-            }}
-          >
-            {t("Reverse last entry", "Estornar última")}
-          </button>
-          <input
-            type="number"
-            aria-label="Debit"
-            value={amount}
-            onChange={(e) => value(+e.target.value)}
-          />
-          <button disabled={busy} onClick={() => submit("debit")}>
-            {t("Debit", "Debitar")}
-          </button>
-        </details>
-      )}
-      {m.sync && m.sync !== "accepted" && (
-        <button onClick={retry}>
-          {t("Sync pending · Retry", "Sincronização pendente · Tentar de novo")}
-        </button>
-      )}
-      <footer>
-        {error && <p role="alert">{error}</p>}
-        {!m.active ? (
-          <p>{t("Suspended card", "Cartão suspenso")}</p>
-        ) : (
-          <button
-            className="primary"
-            disabled={busy}
-            onClick={() =>
-              receipt ? scan() : full ? set(true) : submit("credit")
-            }
-          >
-            {busy ? (
-              "…"
-            ) : receipt ? (
-              t("Scan next card", "Ler próximo cartão")
+      <section className="purchase">
+        <div className="merchant">
+          <span className="tile" style={paint(d)}>
+            <Logo d={d} />
+          </span>
+          {d.brand}
+        </div>
+        <h1>{m.name}</h1>
+        <p>
+          {d.name} · {m.code}
+        </p>
+        <div className={full ? "burst" : ""}>
+          <Compact d={d} n={n} />
+        </div>
+      </section>
+      <section className="receipt">
+        <div aria-live="polite">
+          <h2>
+            {receipt ? (
+              <CircleCheck color="#168136" />
             ) : full ? (
-              coffee ? (
-                t("Redeem coffee", "Resgatar café")
-              ) : (
-                t("Redeem reward", "Resgatar recompensa")
-              )
-            ) : (
-              <>
-                <Plus />
-                {stamps
-                  ? t("Add stamp", "Adicionar carimbo")
-                  : points
-                    ? t("Add points", "Somar pontos")
-                    : t("Add visit", "Registrar visita")}
-              </>
+              <Sparkles fill="#2445E5" color="#2445E5" />
+            ) : null}
+            {title}
+          </h2>
+          {receipt ? (
+            <p>
+              {t("New cycle started", "Novo ciclo iniciado")} · #
+              {m.events[0].id.slice(0, 8)}
+            </p>
+          ) : (
+            <p>
+              {full
+                ? t("Confirm the reward with ", "Confirme o resgate com ") +
+                  m.name
+                : demo
+                  ? t(
+                      "Add a stamp for this sample purchase.",
+                      "Carimbe esta compra de exemplo.",
+                    )
+                  : t("Confirm this purchase.", "Confirme a compra.")}
+            </p>
+          )}
+        </div>
+        {demo &&
+          Object.keys(d).some(
+            (k) => d[k as keyof typeof d] !== s.design[k as keyof typeof d],
+          ) && (
+            <small>
+              {t(
+                "Using published rules · draft pending",
+                "Regras publicadas · há um rascunho",
+              )}
+            </small>
+          )}
+        {points && !full && (
+          <label>
+            {s.currency} · {t("minor units", "centavos")}
+            <input
+              type="number"
+              min={1}
+              value={amount}
+              onChange={(e) => value(+e.target.value)}
+            />
+          </label>
+        )}
+        {s.stores.length > 1 && (
+          <select
+            aria-label="Store"
+            value={store}
+            onChange={(e) => shop(e.target.value)}
+          >
+            {s.stores.map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        )}
+        <div className="row">
+          <b>{t("Recent activity", "Últimas atividades")}</b>
+          {!receipt && (
+            <button onClick={history}>
+              {t("View activity", "Ver extrato")}
+            </button>
+          )}
+        </div>
+        <Events events={m.events.slice(0, 2)} t={t} mini />
+        {!demo && permitted(s.role, "edit") && (
+          <details>
+            <summary>{t("Adjustments", "Ajustes")}</summary>
+            <button
+              disabled={busy}
+              onClick={() => {
+                value(1);
+                submit("reverse");
+              }}
+            >
+              {t("Reverse last entry", "Estornar última")}
+            </button>
+            <input
+              type="number"
+              aria-label="Debit"
+              value={amount}
+              onChange={(e) => value(+e.target.value)}
+            />
+            <button disabled={busy} onClick={() => submit("debit")}>
+              {t("Debit", "Debitar")}
+            </button>
+          </details>
+        )}
+        {m.sync && m.sync !== "accepted" && (
+          <button onClick={retry}>
+            {t(
+              "Sync pending · Retry",
+              "Sincronização pendente · Tentar de novo",
             )}
           </button>
         )}
-        <button onClick={receipt ? history : scan}>
-          {receipt
-            ? t("View activity", "Ver extrato")
-            : t("Scan another card", "Ler outro cartão")}
-        </button>
-      </footer>
+        <footer>
+          {error && <p role="alert">{error}</p>}
+          {!m.active ? (
+            <p>{t("Suspended card", "Cartão suspenso")}</p>
+          ) : (
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() =>
+                receipt ? scan() : full ? set(true) : submit("credit")
+              }
+            >
+              {busy ? (
+                "…"
+              ) : receipt ? (
+                t("Scan next card", "Ler próximo cartão")
+              ) : full ? (
+                coffee ? (
+                  t("Redeem coffee", "Resgatar café")
+                ) : (
+                  t("Redeem reward", "Resgatar recompensa")
+                )
+              ) : (
+                <>
+                  <Plus />
+                  {stamps
+                    ? t("Add stamp", "Adicionar carimbo")
+                    : points
+                      ? t("Add points", "Somar pontos")
+                      : t("Add visit", "Registrar visita")}
+                </>
+              )}
+            </button>
+          )}
+          <button onClick={receipt ? history : scan}>
+            {receipt
+              ? t("View activity", "Ver extrato")
+              : t("Scan another card", "Ler outro cartão")}
+          </button>
+        </footer>
+      </section>
       {modal && (
         <Modal close={() => set(false)}>
           <CupSoda />

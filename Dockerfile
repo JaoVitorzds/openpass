@@ -7,7 +7,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY prisma ./prisma
 RUN pnpm install --frozen-lockfile
-COPY . .
+COPY app ./app
+COPY server ./server
+COPY src ./src
+COPY public ./public
+COPY tsconfig.json next.config.mjs LICENSE NOTICE ./
 RUN pnpm build && chown -R node:node .next
 ENV NODE_ENV=production
 USER node

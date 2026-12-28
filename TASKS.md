@@ -1,10 +1,24 @@
-# Verification log
+# Verification
 
-- [x] Separate the static React showcase and Next.js application. Use the same Studio, QR rendering, register, domain rules and nearby text calculation.
-- [x] Publish a preview, inspect the live site and verify checkout, drafts, local persistence, two sessions and QR destinations. Static tests run in desktop and mobile Chromium. The tour, preferences and language controls are covered in tests/browser/demo.spec.ts.
-- [x] Run the full application with two independent PostgreSQL 17 clusters, distinct local URLs and setup codes. Verify enrollment, private recovery, live balance changes, manual lookup, QR decoding, role and organization checks, replay and concurrent redemption. See tests/browser/hosted.spec.ts.
-- [x] Use GitHub Actions for a clean Docker Compose boot, schema setup, service restart, enrollment, ledger and pg_dump/pg_restore verification. [Successful run](https://github.com/JaoVitorzds/openpass/actions/runs/52319842869). Local Docker Desktop could not start WSL.
-- [x] Compile, lint and exercise simulated issuer responses. A disposable test chain verifies package generation. It is not an Apple-issued certificate.
-- [x] Compare actual screenshots at [1440×900](docs/studio.png), [1280×800](docs/studio-small.png), [390×844](docs/before.png) and [360×800](docs/small.png). Correct wordmark wrapping, compact card balance alignment and footer spacing. Review [settings](docs/settings.png), [members](docs/members.png), [shop QR](docs/shop.png) and [register](docs/register.png).
-- [ ] Physical device checks for camera, NFC writing, Apple and Google consent, provider acceptance, APNs, proximity, live SMTP and webhook delivery. No personal accounts or production secrets are bundled.
-- [x] Built with a fictional fork slug and served the artifact through Playwright routing at /roasters/. Confirmed source, icon, direct reload and shop QR URLs on desktop and mobile.
+[Application checks](https://github.com/JaoVitorzds/openpass/actions/workflows/ci.yml) · [Pages deployment](https://github.com/JaoVitorzds/openpass/actions/workflows/pages.yml) · [Run the checks locally](CONTRIBUTING.md)
+
+## Automated coverage
+
+| Area | What the checks exercise |
+| --- | --- |
+| [Loyalty rules](tests/unit/program.test.ts) | Credits, redemptions and balance limits |
+| [Browser demo](tests/browser/demo.spec.ts) | First visit, language, preview, drafts, checkout, QR decoding, settings and session isolation |
+| [Independent deployment](tests/browser/fork.spec.ts) | Nested site paths, icons, preview, poster printing and shop links |
+| [Hosted app](tests/browser/hosted.spec.ts) | Enrollment, private recovery, roles, QR lookup, concurrent redemption and replay. CI uses one disposable installation. Local dual mode also checks isolation between two installations. |
+| [Docker Compose](.github/workflows/ci.yml) | Clean setup, restarts, PostgreSQL backup and restore with a synthetic ledger |
+| [Wallet adapters](tests/unit/issuer.test.ts) | Signing with disposable certificates and simulated Google responses. [Progress tests](tests/unit/wallet.test.ts) cover nearby text and simulated retries. |
+
+## Visual checks
+
+- Card Studio at [1440 × 900](docs/screenshots/studio.png) and [1280 × 800](docs/screenshots/studio-small.png), plus the [Portuguese preview](docs/screenshots/studio-pt.png).
+- Checkout at [390 × 844](docs/screenshots/before.png) and [360 × 800](docs/screenshots/small.png). Follow the [eighth stamp](docs/screenshots/earned.png) and [receipt](docs/screenshots/redeemed.png).
+- [Members](docs/screenshots/members.png) · [Shop QR](docs/screenshots/shop.png) · [Scanner](docs/screenshots/register.png) · [Checkout](docs/screenshots/checkout.png) · [Settings](docs/screenshots/settings.png)
+
+## Before a real deployment
+
+Check camera permissions and NFC tags on physical devices. Verify consent, enrollment, updates, nearby suggestions and renewal with your own [Apple](docs/apple-wallet.md) and [Google](docs/google-wallet.md) issuer accounts. Test live email and webhook delivery on your infrastructure.

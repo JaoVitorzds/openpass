@@ -20,8 +20,12 @@ import { cafe } from "../src/domain";
 import { Apple, Mark } from "../src/Card";
 import { Language, portuguese } from "../src/Language";
 import "@fontsource-variable/inter/index.css";
-import "../src/style.css";
+import "../src/styles/base.css";
+import "../src/styles/card.css";
 import "./home.css";
+const studio = new URL("../docs/screenshots/studio.png", import.meta.url).href;
+const studioPt = new URL("../docs/screenshots/studio-pt.png", import.meta.url)
+  .href;
 const source = (import.meta as unknown as { env: { SOURCE: string } }).env
   .SOURCE;
 function Home() {
@@ -87,7 +91,7 @@ function Home() {
       </section>
       <figure className="showcasePreview">
         <img
-          src={pt ? "./studio-pt.png" : "./studio.png"}
+          src={pt ? studioPt : studio}
           alt={t(
             "Card Studio with the Café Aurora loyalty card",
             "Card Studio com o cartão de fidelidade do Café Aurora",

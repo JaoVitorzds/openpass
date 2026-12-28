@@ -1,12 +1,12 @@
 // Copyright 2026 JaoVitorzds
 // SPDX-License-Identifier: Apache-2.0
 import { it, expect, vi } from "vitest";
+import { proximity } from "../../src/progress";
 import { cafe, sample, apply } from "../../src/domain";
 import {
   googlePayload,
   locations,
   MockWalletProvider,
-  proximity,
   type Pass,
 } from "../../server/providers";
 const p: Pass = {

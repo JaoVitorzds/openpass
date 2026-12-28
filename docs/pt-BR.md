@@ -4,6 +4,8 @@
 
 O OpenPass é um projeto de portfólio e uma referência para criar seu próprio sistema. Quem adapta o exemplo assume a instalação, a segurança, o suporte e as atualizações da própria versão. Não há compromisso de manutenção, correções ou versões futuras pelo autor.
 
+![Prévia do Card Studio](screenshots/studio-pt.png)
+
 ## Crie sua própria versão
 
 1. Defina o estabelecimento, a recompensa, a meta e as regras. Uma padaria pode oferecer um doce após seis compras.
@@ -29,7 +31,7 @@ Escolha PT. No Card Studio, mude o nome e a cor. Clique em **Aplicar na demo** p
 | Cliente | Câmera do celular | Leia o cartaz, aceite os termos, informe o primeiro nome e abra o cartão web. Guarde o código privado de recuperação. |
 | Atendente | [Caixa](https://jaovitorzds.github.io/openpass/demo/?view=scan) | Clique em Usar câmera e leia o QR individual no cartão do cliente ou digite o código abaixo dele. Confira a pessoa, o saldo e confirme a operação. |
 
-![QR no balcão](shop.png)
+![QR no balcão](screenshots/shop.png)
 
 ### Posso usar NFC?
 

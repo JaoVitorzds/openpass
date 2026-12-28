@@ -9,7 +9,7 @@ export const pool = new Pool({
   max: 12,
 });
 export const url = process.env.PUBLIC_URL || "http://localhost:3000";
-export const secret = () => {
+const secret = () => {
   const key = process.env.APP_SECRET;
   if (!key || key.length < 32) throw Error("Missing server secret");
   return key;

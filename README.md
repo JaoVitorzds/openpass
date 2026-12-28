@@ -2,9 +2,9 @@
 
 An open-source reference for building your own loyalty card system, from enrollment to checkout.
 
-![Card Studio in the live preview](docs/studio.png)
-
 [Try the demo](https://jaovitorzds.github.io/openpass/demo/) · [Take the guided tour](https://jaovitorzds.github.io/openpass/demo/?tour=1) · [Build your own](#build-your-own-system) · [Installation guide](#installation) · [Português do Brasil](docs/pt-BR.md)
+
+![Card Studio in the live preview](docs/screenshots/studio.png)
 
 **Portfolio project.** Explore the working example and use it to design a system you own. You are responsible for your version, hosting, security, maintenance and updates. This repository comes with no commitment to future releases, fixes or support.
 
@@ -30,13 +30,13 @@ Give the assistant the [blueprint](docs/blueprint.md) and repository link, or at
 4. Open **View activity**, then **Members → Lia Costa**. Her balance is now zero. Try another customer or **Reset demo**.
 5. Explore [Shop QR & NFC](https://jaovitorzds.github.io/openpass/demo/?view=share), [Scanner](https://jaovitorzds.github.io/openpass/demo/?view=scan) and [Settings → Wallets](https://jaovitorzds.github.io/openpass/demo/?view=settings). Move the example balance to see how nearby text changes.
 
-<img src="docs/before.png" width="30%" alt="Seven stamps"> <img src="docs/earned.png" width="30%" alt="Coffee unlocked"> <img src="docs/redeemed.png" width="28%" alt="Receipt and zero stamps">
+<img src="docs/screenshots/before.png" width="30%" alt="Seven stamps"> <img src="docs/screenshots/earned.png" width="30%" alt="Coffee unlocked"> <img src="docs/screenshots/redeemed.png" width="28%" alt="Receipt and zero stamps">
 
 ## What do I scan?
 
 | Where | Who uses it | What happens |
 | --- | --- | --- |
-| [Shop poster](docs/shop.png) | Any visitor | A phone camera reads the public enrollment link. Everyone can use the same poster. |
+| [Shop poster](docs/screenshots/shop.png) | Any visitor | A phone camera reads the public enrollment link. Everyone can use the same poster. |
 | Blank NFC tag | Any visitor | Write that same link as a URL record. Tapping the tag opens enrollment. |
 | [Personal card](https://jaovitorzds.github.io/openpass/demo/?view=card) | Signed-in cashier | Scan the member QR or type the code underneath. Review the customer before crediting or redeeming. |
 
@@ -63,6 +63,17 @@ Open [localhost:3000](http://localhost:3000). Keep the setup code printed in you
 Run `docker compose stop` to pause and `docker compose up -d` to resume. Keep the same folder, volumes, `.env` and `secrets/`. Read [self-hosting, backups and restore](docs/self-hosting.md) before use with real customers. The server demo is at `/demo/`. OpenPass never requires you to fork or use the public demo.
 
 [How to publish a separate demo](docs/github-pages.md) · [Reference deployment and backup procedures](docs/self-hosting.md)
+
+## Project map
+
+| Directory | Purpose |
+| --- | --- |
+| [showcase](showcase/) | Landing page and interactive demo for GitHub Pages |
+| [src](src/) | Shared interface, loyalty rules and browser storage |
+| [app](app/) · [server](server/) | Self-hosted pages, API, authentication and delivery worker |
+| [prisma](prisma/) | PostgreSQL migrations |
+| [public](public/) | Public icons and license notices shared by both builds |
+| [tests](tests/) · [docs](docs/) | Automated checks, setup guides and screenshots |
 
 ## Engineering decisions
 

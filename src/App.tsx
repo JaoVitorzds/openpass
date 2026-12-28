@@ -4,6 +4,9 @@
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
   ChartNoAxesColumn,
+  GraduationCap,
+  WalletCards,
+  QrCode,
   Settings,
   Layers,
   Ticket,
@@ -30,13 +33,11 @@ import {
 import { local, type Send, type RequestData } from "./io";
 import { Language, portuguese } from "./Language";
 import { Guide, tourKey, WalletHelp } from "./Guide";
-import { GraduationCap, WalletCards } from "lucide-react";
 import { Preferences } from "./Preferences";
 import { Directory } from "./Directory";
 import { Studio } from "./Studio";
 import { Checkout, Events, Modal } from "./Checkout";
 import { Share, Register } from "./Share";
-import { QrCode } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 export type Panel = {
   s: State;

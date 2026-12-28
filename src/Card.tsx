@@ -115,7 +115,7 @@ export function Fields({ d }: { d: Design }) {
     </svg>
   );
 }
-export function Stamps({ d, n }: { d: Design; n: number }) {
+function Stamps({ d, n }: { d: Design; n: number }) {
   return d.goal > 12 || d.mode === "points" ? (
     <progress max={d.goal} value={n} />
   ) : (

@@ -15,6 +15,7 @@ import sharp from "sharp";
 import { z } from "zod";
 import { ink, type Design } from "../src/domain";
 import { check, digest, url, pool } from "./db";
+import { proximity } from "../src/progress";
 import { branch } from "./business";
 export type Pass = {
   id: string;
@@ -49,8 +50,6 @@ async function config(org: string, provider: string) {
   return JSON.parse((await file(org, provider + ".json")).toString());
 }
 export const token = (p: Pass) => digest("apple:" + p.org + ":" + p.id);
-import { proximity } from "../src/progress";
-export { proximity };
 export const locations = (p: Pass) =>
   p.stores
     .flatMap((x) =>

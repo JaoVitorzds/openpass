@@ -1,0 +1,146 @@
+/* Copyright 2026 JaoVitorzds */
+/* SPDX-License-Identifier: Apache-2.0 */
+.fields {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  color: var(--cream);
+}
+.pass {
+  background: var(--card);
+  color: var(--cream);
+  width: min(100%, clamp(338px, calc((100dvh - 254px) * 0.675), 430px));
+  margin: auto;
+  text-align: center;
+  border-radius: 6%/4%;
+  overflow: hidden;
+  box-shadow:
+    0 15px 26px -8px #1616293d,
+    0 2px 6px #13131e15;
+  container-type: inline-size;
+  font-weight: 540;
+}
+.pass header {
+  font-size: 5.5cqw;
+  padding: 4.6cqw 6.3cqw 2.2cqw;
+  line-height: 1.2;
+  text-align: left;
+}
+.pass header strong {
+  display: flex;
+  align-items: center;
+  font-size: 6.1cqw;
+  gap: 2.5cqw;
+  letter-spacing: -0.035em;
+}
+.pass header b:last-child {
+  white-space: nowrap;
+}
+.pass .logo {
+  width: 12cqw;
+  max-height: 10cqw;
+  object-fit: contain;
+  flex: none;
+}
+.pass .fields {
+  height: 49cqw;
+}
+.stamps {
+  display: flex;
+  gap: 2cqw;
+  padding: 4.5cqw 6cqw 3cqw;
+  justify-content: space-between;
+}
+.stamps i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0.78cqw dashed var(--cream);
+  flex: 1;
+  max-width: 12cqw;
+  aspect-ratio: 1;
+}
+.stamps .filled {
+  background: var(--cream);
+  color: var(--card);
+  --bean: var(--cream);
+  border-style: solid;
+}
+.stamps svg {
+  width: 74%;
+  height: auto;
+}
+.pass progress {
+  margin: 4cqw;
+  width: 86%;
+  accent-color: var(--cream);
+}
+.pass h2 {
+  font-size: 8cqw;
+  letter-spacing: -0.045em;
+  margin: 0 4cqw 1cqw;
+}
+.apple h2 + div {
+  font-size: 4.1cqw;
+  padding-inline: 3cqw;
+}
+.barcode {
+  font-size: 3.9cqw;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  padding: 3.8cqw 0;
+}
+.barcode svg {
+  display: block;
+  width: 34cqw;
+  height: 34cqw;
+  margin: 0 auto 1.4cqw;
+  border-radius: 3cqw;
+  background: white;
+}
+.google {
+  border-radius: 9%/6%;
+  text-align: left;
+}
+.google header {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4cqw;
+  margin-bottom: 6cqw;
+}
+.google h2 {
+  margin-left: 6cqw;
+}
+.google .barcode {
+  text-align: center;
+  margin-bottom: 4cqw;
+}
+.split {
+  display: flex;
+  margin: 5cqw 6cqw;
+  font-size: 3.8cqw;
+  gap: 10px;
+}
+.split b {
+  display: block;
+  font-size: 5.6cqw;
+}
+.google .fields {
+  height: 35cqw;
+}
+.compact {
+  max-width: 415px;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.compact header {
+  gap: 5px;
+  font-size: 6cqw;
+  padding: 3.5cqw 5.5cqw 0.3cqw;
+}
+.compact .fields {
+  height: 36cqw;
+}
+.compact .stamps {
+  padding: 3.6cqw 6cqw 4.5cqw;
+}

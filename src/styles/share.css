@@ -1,0 +1,187 @@
+/* Copyright 2026 JaoVitorzds */
+/* SPDX-License-Identifier: Apache-2.0 */
+.register,
+.shareGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 22px;
+}
+.register section,
+.shareGrid section,
+.shareGrid .poster {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+}
+.register section:first-child {
+  text-align: center;
+}
+.inner .register form {
+  border: 0;
+  text-align: left;
+  padding: 22px 0 0;
+  gap: 12px;
+}
+.register form button[type="button"] {
+  border: 1px solid var(--border);
+}
+.scanGlyph {
+  width: 80px;
+  height: 80px;
+  margin: auto auto 18px;
+  background: #e9eeff;
+  display: grid;
+  place-items: center;
+  color: #2546d4;
+  border-radius: 22px;
+  position: relative;
+}
+.scanGlyph svg:first-child {
+  width: 42px;
+  height: 42px;
+}
+.scanGlyph svg:last-child {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  color: white;
+  border: 3px solid var(--surface);
+  background: #2546d4;
+  border-radius: 100%;
+  padding: 5px;
+  width: 33px;
+  height: 33px;
+}
+.register p,
+.shareGrid p {
+  color: var(--dim);
+  margin: 10px 0 18px;
+  line-height: 1.55;
+}
+.register section:last-child > button {
+  width: 100%;
+  margin-top: 12px;
+}
+.register .sampleRow {
+  display: flex;
+  justify-content: start;
+  gap: 12px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  border-radius: 0;
+  margin-top: 0 !important;
+}
+.sampleRow b {
+  margin-left: auto;
+  font-size: 14px;
+}
+.sampleRow small,
+.poster small {
+  display: block;
+}
+.sampleRow:nth-of-type(2) .avatar {
+  background: #d9f2ee;
+  color: #125943;
+}
+.sampleRow:nth-of-type(3) .avatar {
+  background: #deeaff;
+  color: #184a9d;
+}
+.shareGrid .poster {
+  align-items: center;
+  text-align: center;
+  padding: 0 0 18px;
+  overflow: hidden;
+}
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  background: var(--card);
+  color: var(--cream);
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.sheetTop .logo {
+  width: 42px;
+  max-height: 48px;
+  object-fit: contain;
+}
+.shareGrid h3,
+.copy,
+.shareGrid .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shareGrid .poster h3,
+.shareGrid .row {
+  justify-content: center;
+}
+.shareGrid .row {
+  margin-top: 12px;
+}
+.shareGrid p {
+  margin: 0;
+}
+.shareGrid .poster > svg {
+  max-width: 90%;
+  height: auto;
+}
+.shareGrid .poster small {
+  margin: 8px;
+}
+.copy input {
+  font-size: 13px;
+}
+.shareGrid .lucide {
+  color: #3756de;
+}
+.shareGrid .primary .lucide {
+  color: inherit;
+}
+@media (max-width: 850px) {
+  .register,
+  .shareGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .register section,
+  .shareGrid section {
+    padding: 20px;
+  }
+}
+@media print {
+  aside,
+  .bar,
+  button,
+  .inner > *:not(.shareGrid) {
+    display: none !important;
+  }
+  .shell,
+  .shell main {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .inner > .shareGrid,
+  .shareGrid > .poster {
+    display: block !important;
+  }
+  .shareGrid section {
+    display: none;
+  }
+  .sheetTop {
+    print-color-adjust: exact;
+  }
+  .shareGrid .poster > svg {
+    width: 110mm;
+    height: 110mm;
+  }
+}

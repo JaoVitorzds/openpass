@@ -1,8 +1,13 @@
 // Copyright 2026 JaoVitorzds
 // SPDX-License-Identifier: Apache-2.0
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import jsQR from "jsqr";
+async function capture(page: Page, name: string, fullPage = false) {
+  if (process.env.CAPTURE)
+    await page.screenshot({ path: `docs/screenshots/${name}.png`, fullPage });
+}
+
 test("coffee, enrollment, QR, storage and isolation", async ({
   page,
   browser,
@@ -15,19 +20,15 @@ test("coffee, enrollment, QR, storage and isolation", async ({
       .filter({ visible: true })
       .first();
   const click = (name: string) => button(name).click();
-  const snap = async (file: string) => {
-    if (process.env.CAPTURE)
-      await page.screenshot({ path: "docs/" + file + ".png" });
-  };
   await page.goto("./");
   await page.getByRole("link", { name: "Try the demo" }).first().click();
   await click("Skip tour");
   await expect(page.getByText("Saved locally")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   if (!isMobile) {
-    await snap("studio");
+    await capture(page, "studio");
     await page.setViewportSize({ width: 1280, height: 800 });
-    await snap("studio-small");
+    await capture(page, "studio-small");
   }
   await click("#165641");
   await page.getByLabel("Program name").fill("The Club");
@@ -47,21 +48,21 @@ test("coffee, enrollment, QR, storage and isolation", async ({
   await click("Back");
   await click("Try the checkout");
   await expect(page.locator(".pass")).toContainText("7 / 8");
-  if (isMobile) await snap("before");
+  if (isMobile) await capture(page, "before");
   await click("Add stamp");
   await expect(page.getByText("Free coffee unlocked")).toBeVisible();
   await expect(page.locator(".filled")).toHaveCount(8);
   if (isMobile) {
     await page.waitForTimeout(260);
-    await snap("earned");
+    await capture(page, "earned");
     await page.setViewportSize({ width: 360, height: 800 });
-    await snap("small");
+    await capture(page, "small");
   }
   await click("Redeem coffee");
   await expect(page.getByRole("dialog")).toContainText("Lia Costa");
   await click("Confirm");
   await expect(page.locator(".pass")).toContainText("0 / 8");
-  if (isMobile) await snap("redeemed");
+  if (isMobile) await capture(page, "redeemed");
   await click("View activity");
   await expect(page.getByRole("dialog")).toContainText("Ana Lima");
   expect(
@@ -96,11 +97,19 @@ test("coffee, enrollment, QR, storage and isolation", async ({
   await second.close();
 });
 
-test("Brazilian Portuguese persists across navigation", async ({ page }) => {
+test("Brazilian Portuguese persists across navigation", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Português do Brasil" }).click();
   await page.getByText("Testar a demo").first().click();
   await expect(page.getByText("Salvo aqui")).toBeVisible();
+  if (process.env.CAPTURE && !isMobile) {
+    await page.getByText("Pular guia").click();
+    await page.evaluate(() => document.fonts.ready);
+    await capture(page, "studio-pt");
+  }
 });
 test("profile leads to the selected card and returns to the same member", async ({
   page,
@@ -114,20 +123,13 @@ test("profile leads to the selected card and returns to the same member", async 
       .filter({ visible: true })
       .first()
       .click();
-  const shot = async (name: string) => {
-    if (process.env.CAPTURE)
-      await page.screenshot({
-        path: "docs/" + name + (isMobile ? "-phone" : "") + ".png",
-      });
-  };
   if (isMobile) await click("Menu");
   await click("Português do Brasil");
   await click("Clientes");
   await page.evaluate(() => document.fonts.ready);
-  await shot("members");
+  if (!isMobile) await capture(page, "members");
   await page.getByLabel("Buscar").fill("Noah");
   await page.getByText("Noah Silva").click();
-  await shot("profile");
   await click("Abrir caixa");
   await expect(page.getByRole("heading", { name: "Noah Silva" })).toBeVisible();
   await click("Adicionar carimbo");
@@ -164,24 +166,18 @@ test("shop QR, NFC instructions and cashier entry", async ({
   baseURL,
 }) => {
   await page.goto("./demo/?view=share");
-  const shot = async (name: string) => {
-    if (process.env.CAPTURE)
-      await page.screenshot({
-        path: "docs/" + name + (isMobile ? "-phone" : "") + ".png",
-        fullPage: true,
-      });
-  };
   const png = PNG.sync.read(await page.locator(".poster>svg").screenshot());
   expect(
     jsQR(new Uint8ClampedArray(png.data), png.width, png.height)?.data,
   ).toBe(new URL("demo/?view=join", baseURL).href);
   await expect(page.getByText("Use an NFC tag")).toBeVisible();
-  await shot("shop");
+  if (!isMobile) await capture(page, "shop", true);
   if (isMobile) await page.getByLabel("Menu", { exact: true }).click();
   await page.getByRole("button", { name: "Scanner", exact: true }).click();
-  await shot("register");
+  if (!isMobile) await capture(page, "register", true);
   await page.getByText("Lia Costa").click();
-  await shot("checkout");
+  await expect(page.getByRole("heading", { name: "Lia Costa" })).toBeVisible();
+  if (!isMobile) await capture(page, "checkout", true);
 });
 test("settings: language, theme, nearby simulation and reset confirmation", async ({
   page,
@@ -196,10 +192,7 @@ test("settings: language, theme, nearby simulation and reset confirmation", asyn
   await page.goto("./demo/?view=settings");
   await click("Português do Brasil");
   await page.evaluate(() => document.fonts.ready);
-  if (process.env.CAPTURE)
-    await page.screenshot({
-      path: "docs/settings" + (isMobile ? "-phone" : "") + ".png",
-    });
+  if (!isMobile) await capture(page, "settings");
   await click("Escuro");
   await page.reload();
   await expect(page.getByRole("button", { name: "Escuro" })).toHaveAttribute(
@@ -221,16 +214,17 @@ test("landing preview stays on page and action arrows align in both languages", 
 }) => {
   await page.goto("./");
   const start = page.url();
+  let previousImage: string | null = null;
   for (const language of ["English", "Português do Brasil"]) {
     await page.getByRole("button", { name: language }).click();
     await page.evaluate(() => document.fonts.ready);
     const preview = page.locator(isMobile ? "figure .pass" : "figure img");
     await expect(preview).toBeVisible();
     if (!isMobile) {
-      await expect(preview).toHaveAttribute(
-        "src",
-        language === "English" ? "./studio.png" : "./studio-pt.png",
-      );
+      const current = await preview.getAttribute("src");
+      expect(current).toBeTruthy();
+      expect(current).not.toBe(previousImage);
+      previousImage = current;
       await preview.evaluate((image: HTMLImageElement) => image.decode());
     }
     await preview.click();

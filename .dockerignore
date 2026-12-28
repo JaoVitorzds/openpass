@@ -23,6 +23,10 @@ playwright-report/
 .local/
 coverage/
 .git
+.github/
+docs/
+showcase/
+tests/
 *.csr
 *.der
 *.p8

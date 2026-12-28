@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { test, expect } from "@playwright/test";
 import { PNG } from "pngjs";
 import jsQR from "jsqr";
@@ -18,10 +20,11 @@ test("two independent shops, real enrollment, checkout, concurrent redemption an
     const email = "owner" + i + "@example.com";
     const button = (name: string) =>
       page.getByRole("button", { name, exact: true }).first();
+    let org: string | undefined;
     const post = (op: string, data: object = {}) =>
       page.request.post(url + "/api/v1/" + op, {
         headers: { Origin: url },
-        data,
+        data: { org, ...data },
       });
     await page.goto(url);
     const setup = (await (await post("boot")).json()).setup;
@@ -47,9 +50,11 @@ test("two independent shops, real enrollment, checkout, concurrent redemption an
     if (!setup) {
       const orgs = (await (await post("load")).json()).orgs;
       const own = orgs.find((x: { name: string }) => x.name === brand);
+      org = own.id;
       if (own && orgs[0].id !== own.id) {
         await page.locator(".org").click();
         await page.locator("dialog button").filter({ hasText: brand }).click();
+        await expect(page.locator(".org")).toContainText(brand);
       }
     }
     await page.getByLabel("Program name").fill("Rewards " + i);

@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import fs from "node:fs";
 import { randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";

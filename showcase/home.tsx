@@ -1,8 +1,9 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { createRoot } from "react-dom/client";
 import {
   Star,
   ArrowRight,
-  Download,
   ScanLine,
   Paintbrush,
   Gift,
@@ -28,7 +29,10 @@ function Home() {
     t(
       "Read this product specification and design an independent loyalty system from scratch. Use your own code and artwork. Ask me for my brand and goals, then implement and test the web card first. ",
       "Leia esta especificação e crie um sistema de fidelidade independente do zero. Use código e arte próprios. Pergunte sobre minha marca e minhas metas, depois implemente e teste primeiro o cartão web. ",
-    ) + guide;
+    ) +
+    guide +
+    t(" See the reference project at ", " Consulte o projeto de referência em ") +
+    source;
   return (
     <main className="home">
       <header>
@@ -38,7 +42,7 @@ function Home() {
         </div>
         <Language {...{ pt, set }} />
         <a className="btn" href="#install">
-          {t("Self-host", "Instalar")}
+          {t("Build your own", "Crie o seu")}
         </a>
         {source && (
           <a className="btn star" href={source}>
@@ -48,15 +52,15 @@ function Home() {
         )}
       </header>
       <section>
-        <b>AGPL-3.0 · OPEN SOURCE · PREVIEW</b>
+        <b>OPEN SOURCE · Apache-2.0</b>
         <h1>
           {t("Loyalty cards.", "Fidelidade.")}{" "}
           <span>{t("Your way.", "Do seu jeito.")}</span>
         </h1>
         <p>
           {t(
-            "Create a loyalty card, share a QR code and reward regulars from your browser. Free to run on your own server.",
-            "Crie um cartão de fidelidade, compartilhe um QR e recompense seus clientes pelo navegador. Grátis para instalar no seu servidor.",
+            "Explore an open-source example of a loyalty program. Try the checkout, then use the guide to build your own system.",
+            "Explore um exemplo aberto de programa de fidelidade. Teste o caixa e siga o guia para criar seu próprio sistema.",
           )}
         </p>
         <div className="actions">
@@ -69,10 +73,7 @@ function Home() {
           </a>
         </div>
         <small>
-          {t(
-            "No signup or download · 60 seconds",
-            "Sem cadastro ou download · 60 segundos",
-          )}
+          {t("No signup · 60 seconds", "Sem cadastro · 60 segundos")}
         </small>
       </section>
       <a href="./demo/">
@@ -185,18 +186,18 @@ function Home() {
         </a>
       </section>
       <section id="install">
-        <b>{t("SELF-HOST", "INSTALAÇÃO")}</b>
-        <h2>{t("Run your own OpenPass", "Tenha seu próprio OpenPass")}</h2>
+        <b>{t("PROJECT GUIDE", "GUIA DO PROJETO")}</b>
+        <h2>{t("Build your own system", "Crie seu próprio sistema")}</h2>
         <p>
           {t(
-            "Keep your brand, data and credentials on your server. You can download the source directly or fork the project.",
-            "Sua marca, dados e credenciais ficam no seu servidor. Baixe o código direto ou faça um fork do projeto.",
+            "Use this portfolio project as a reference. Start with the AI blueprint or adapt the code in your own repository. You manage deployment, security and updates. No ongoing maintenance or support is promised.",
+            "Use este projeto de portfólio como referência. Comece pelo guia para IA ou adapte o código no seu repositório. A instalação, a segurança e as atualizações ficam com você. Não há compromisso de manutenção ou suporte.",
           )}
         </p>
         <p>
           {t(
-            "Install Node.js 24 and Docker with Compose. Unzip the source, open a terminal in the project and run",
-            "Instale Node.js 24 e Docker com Compose. Extraia o código, abra o terminal na pasta do projeto e execute",
+            "If your version keeps this setup script, install Node.js 24 and Docker with Compose. In your own project run",
+            "Se a sua versão mantiver o instalador deste exemplo, instale Node.js 24 e Docker com Compose. Na pasta do seu projeto, execute",
           )}{" "}
           <code>node setup.mjs</code>.{" "}
           {t(
@@ -204,15 +205,12 @@ function Home() {
             "Abra localhost:3000 e informe o código único. Use HTTPS para atender seus clientes.",
           )}
         </p>
+        <p>{t("You may sell your own version without crediting the author on screen. Include the license and required notices when redistributing it.","Você pode vender sua versão sem exibir créditos ao autor na tela. Ao redistribuir, inclua a licença e os avisos obrigatórios.")} <a href="./LICENSE.txt">Apache-2.0</a></p>
         {source && (
           <>
             <div className="actions">
-              <a className="btn primary" href={source + "/archive/HEAD.zip"}>
-                <Download />
-                {t("Download ZIP", "Baixar ZIP")}
-              </a>
               <a
-                className="btn"
+                className="btn primary"
                 href={
                   source + (pt ? "/blob/HEAD/docs/pt-BR.md" : "#installation")
                 }

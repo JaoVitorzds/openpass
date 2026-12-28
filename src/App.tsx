@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 "use client";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import {

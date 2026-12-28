@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { Pool, type PoolClient } from "pg";
 import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 import { betterAuth } from "better-auth";

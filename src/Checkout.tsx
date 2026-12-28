@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowLeft,

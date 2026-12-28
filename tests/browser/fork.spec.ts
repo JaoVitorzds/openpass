@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { test, expect } from "@playwright/test";
 import { resolve, relative } from "node:path";
 import { PNG } from "pngjs";

@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import {
   useEffect,
   useLayoutEffect,
@@ -164,8 +166,8 @@ export function Guide({
     [
       t("Ready for your shop?", "Quer usar na sua loja?"),
       t(
-        "Download the project, install Docker and run the setup guide. Set your brand, publish and print the shop QR. Use a domain with HTTPS for phones. Apple and Google credentials are optional.",
-        "Baixe o projeto, instale o Docker e siga o guia. Configure sua marca, publique e imprima o QR da loja. Para celulares, use domínio com HTTPS. Credenciais da Apple e do Google são opcionais.",
+        "Build your own version using the reference guide. Choose your brand and reward, set up HTTPS and print your shop QR. You manage your installation and updates. Wallet credentials are optional.",
+        "Use o guia para criar a sua versão. Defina marca e recompensa, configure HTTPS e imprima o QR da loja. A instalação e as atualizações ficam com você. As carteiras nativas são opcionais.",
       ),
       "",
     ],

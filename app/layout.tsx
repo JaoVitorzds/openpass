@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import "@fontsource-variable/inter/index.css";
 import "../src/style.css";
 export const metadata = {

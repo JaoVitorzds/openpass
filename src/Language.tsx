@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 export function portuguese() {
   return localStorage.getItem("op-lang")
     ? localStorage.getItem("op-lang") === "pt"

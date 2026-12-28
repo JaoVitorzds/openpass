@@ -1,8 +1,8 @@
 # Loyalty cards from first principles | Fidelidade do zero
 
-This product specification is available under CC0-1.0. The repository code is AGPL-3.0-only. You can design an independent implementation using these requirements, your own artwork and your own code. Copying or adapting the implementation carries license obligations.
+This product specification is available under CC0-1.0. The repository code is Apache-2.0. You can design an independent implementation using these requirements, your own artwork and your own code. Commercial adaptations are permitted. Follow Apache-2.0 when redistributing the software.
 
-Esta especificação está disponível sob CC0-1.0. O código do repositório usa AGPL-3.0-only. Para um produto independente, implemente os requisitos com código, identidade e arte originais. Se adaptar o código do projeto, respeite sua licença.
+Esta especificação está disponível sob CC0-1.0. O código do repositório usa Apache-2.0. Para um produto independente, implemente os requisitos com código, identidade e arte originais. É permitido comercializar adaptações. Observe a Apache-2.0 ao redistribuir o software.
 
 ## English
 

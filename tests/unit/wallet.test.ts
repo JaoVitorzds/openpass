@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { it, expect, vi } from "vitest";
 import { cafe, sample, apply } from "../../src/domain";
 import {

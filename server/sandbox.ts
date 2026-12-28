@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { check, random, tx, url, digest } from "./db";
 import { apply, schema, sample, populate, type State } from "../src/domain";
 import { action } from "./business";

@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { z } from "zod";
 export const colors = ["#2445E5", "#165641", "#B34525", "#532452", "#242424"];
 const label = z.string().trim().min(1).max(60);

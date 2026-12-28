@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { expect, it } from "vitest";
 import { apply, cafe, sample, permitted } from "../../src/domain";
 it("allows exactly one redemption per cycle", () => {

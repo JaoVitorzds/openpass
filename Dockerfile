@@ -1,3 +1,5 @@
+# Copyright 2026 JaoVitorzds
+# SPDX-License-Identifier: Apache-2.0
 FROM node:24-bookworm-slim
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app

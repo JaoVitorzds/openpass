@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { Queue, Worker } from "bullmq";
 import { randomUUID } from "node:crypto";
 import { pool, tx, check } from "./db";

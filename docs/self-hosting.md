@@ -4,7 +4,7 @@
 
 ## First boot
 
-Use Linux with Docker Engine and Compose v2, macOS with Docker Desktop or Windows with Docker Desktop and a working Linux container backend. Install Node 24. Check `docker version`, `docker compose version` and `node -v` in Terminal or PowerShell. Start from an extracted release or a clone. No pnpm or private registry login is required on the host.
+Use Linux with Docker Engine and Compose v2, macOS with Docker Desktop or Windows with Docker Desktop and a working Linux container backend. Install Node 24. Check `docker version`, `docker compose version` and `node -v` in Terminal or PowerShell. Start from your own project folder. This guide assumes you retained the example setup script. No pnpm or private registry login is required on the host.
 
 1. In the project folder run `node setup.mjs`. It generates .env only if missing, creates a private secrets folder, builds the app, migrates PostgreSQL and starts web, worker, Redis and the database. Initial builds require access to public Docker and npm registries. Database ports stay internal.
 2. Visit http://localhost:3000, enter the local one-time code and choose a unique password of at least 12 characters. The code cannot bootstrap a second owner after installation. Keep the terminal private. For a custom port or origin run `node setup.mjs --prepare` first, edit HTTP_PORT and PUBLIC_URL together in .env, then run setup normally. Never paste secrets into chat.
@@ -48,7 +48,7 @@ docker compose exec -T db pg_restore --exit-on-error --no-owner -U openpass -d o
 node setup.mjs
 ```
 
-Confirm counts, a private card and staff sign-in before switching DNS. Do not restore over a populated database. Test with outbound delivery disabled in an isolated environment. Before updates, back up, record the Git revision, review release notes, fetch the selected version and run setup. For rollback restore the old code and matching backup in fresh volumes, reconcile newer activity, then switch traffic. Avoid `docker compose down -v` on live data.
+Confirm counts, a private card and staff sign-in before switching DNS. Do not restore over a populated database. Test with outbound delivery disabled in an isolated environment. Before updates, back up, record the Git revision, review your own changes, select a tested revision and run setup. For rollback restore the old code and matching backup in fresh volumes, reconcile newer activity, then switch traffic. Avoid `docker compose down -v` on live data.
 
 ## Operations
 

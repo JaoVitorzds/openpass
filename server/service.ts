@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { z } from "zod";
 import type { PoolClient } from "pg";
 import { auth, check, digest, random, same, url } from "./db";

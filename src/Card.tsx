@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { QRCodeSVG } from "qrcode.react";
 import { ink, type Design } from "./domain";
 import type { CSSProperties } from "react";

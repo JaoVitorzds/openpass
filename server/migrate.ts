@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { getMigrations } from "better-auth/db/migration";
 import { auth, pool, url } from "./db";
 async function migrate() {

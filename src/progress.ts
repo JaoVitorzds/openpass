@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import type { Design } from "./domain";
 export function proximity(p: {
   live: Design;

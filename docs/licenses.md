@@ -1,6 +1,6 @@
 # License inventory
 
-The original OpenPass code, two-ticket mark, coffee illustration and screenshots are AGPL-3.0-only. The independent requirements in blueprint.md are dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). No concept PNG, client data, issuer file or vendor badge is distributed with the project.
+The original OpenPass code, two-ticket mark, coffee illustration and screenshots are Apache-2.0. The independent requirements in blueprint.md are dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). No concept PNG, client data, issuer file or vendor badge is distributed with the project.
 
 | Component | License |
 | --- | --- |

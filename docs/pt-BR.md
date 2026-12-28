@@ -1,6 +1,21 @@
 # OpenPass em português
 
-[Site](https://jaovitorzds.github.io/openpass/) · [Tutorial interativo](https://jaovitorzds.github.io/openpass/demo/?tour=1) · [Baixar ZIP](https://github.com/JaoVitorzds/openpass/archive/HEAD.zip) · [Criar com sua IA](blueprint.md)
+[Site](https://jaovitorzds.github.io/openpass/) · [Tutorial interativo](https://jaovitorzds.github.io/openpass/demo/?tour=1) · [Criar com sua IA](blueprint.md)
+
+O OpenPass é um projeto de portfólio e uma referência para criar seu próprio sistema. Quem adapta o exemplo assume a instalação, a segurança, o suporte e as atualizações da própria versão. Não há compromisso de manutenção, correções ou versões futuras pelo autor.
+
+## Crie sua própria versão
+
+1. Defina o estabelecimento, a recompensa, a meta e as regras. Uma padaria pode oferecer um doce após seis compras.
+2. Para começar do zero, entregue o [guia de requisitos](blueprint.md) a uma IA ou a um desenvolvedor. Para aproveitar o código, trabalhe em uma cópia ou fork separado, observando a licença ao redistribuir.
+3. Estude as [regras](../src/domain.ts), o [editor](../src/Studio.tsx), a [adesão](../server/service.ts), o [registro de operações](../server/business.ts) e a [fila](../server/worker.ts). Troque nome, imagens, cores, textos e regras. Use banco, domínio e credenciais próprios.
+4. Instale sua versão e faça uma compra de teste em outro navegador. Confira o extrato, o resgate e a recuperação do cartão antes de integrar carteiras nativas.
+
+### Prompt para enviar à sua IA
+
+> Leia o guia de requisitos do OpenPass e consulte os arquivos de referência. Pergunte sobre meu negócio, minha marca, minhas regras e minha hospedagem. Crie meu próprio sistema em outro repositório. Comece com adesão pelo QR da loja, cartão web com código individual e caixa autenticado. Use infraestrutura própria. Teste permissões, resgates simultâneos, recuperação e backup. Explique como instalar e manter minha versão. Se redistribuir uma adaptação, cumpra a Apache-2.0 e as licenças das dependências. Nunca publique segredos ou dados de clientes.
+
+Envie o [guia](blueprint.md) junto com o [link de referência](https://github.com/JaoVitorzds/openpass). Se a IA não conseguir ler o GitHub, anexe apenas os arquivos de código e os requisitos necessários.
 
 ## Experimente em um minuto
 
@@ -35,7 +50,7 @@ O passe Apple leva locais relevantes e um texto como “Falta 1 carimbo para gan
 
 ## Instalação independente
 
-Instale Node.js 24 e Docker Desktop no Windows ou macOS. No Linux use Docker Engine com Compose v2. Inicie o Docker. Verifique `node -v`, `docker version` e `docker compose version`. Baixe o ZIP, extraia e abra o terminal ou PowerShell na pasta que contém setup.mjs.
+Instale Node.js 24 e Docker Desktop no Windows ou macOS. No Linux use Docker Engine com Compose v2. Inicie o Docker. Verifique `node -v`, `docker version` e `docker compose version`. Se a sua versão mantiver o instalador de exemplo, abra o terminal ou PowerShell na pasta do seu projeto que contém setup.mjs.
 
 ```sh
 node setup.mjs
@@ -73,7 +88,10 @@ node setup.mjs
 
 Confira login, quantidade de clientes e extrato antes de apontar o domínio. Teste a restauração sem disparar entregas reais. A fila pode ser reconstruída pelos eventos pendentes do banco. Antes de atualizar, anote a revisão, faça backup, leia as migrações, obtenha a versão desejada e execute novamente setup.mjs. Para voltar, restaure o código antigo e o backup correspondente em volumes vazios. Reconcilie operações mais recentes antes de liberar o acesso. Não use down -v na instalação em uso.
 
-### Código aberto
+### Código aberto e uso comercial
 
-Um fork cria uma cópia independente. O dono do original mantém o controle das alterações aceitas. Se modificar o código e disponibilizar o serviço em rede, ofereça aos usuários o código-fonte correspondente à versão em uso, preservando a [AGPL-3.0-only](../LICENSE). Para escrever algo independente do zero, use o [guia para IA](blueprint.md).
+A [Apache-2.0](../LICENSE) permite criar, hospedar e vender sua própria versão, inclusive de código fechado. Você pode usar sua marca sem colocar o nome do autor na interface, na publicidade ou em um link de rodapé. Um fork mantém sua cópia separada do repositório original.
 
+Ao redistribuir o projeto ou uma adaptação, inclua a licença, sinalize de forma clara os arquivos modificados, mantenha os avisos pertinentes no código-fonte e reproduza os avisos aplicáveis do [NOTICE](../NOTICE) conforme a seção 4. É possível fazer isso nos arquivos ou na documentação. Respeite também as [licenças de terceiros](licenses.md).
+
+A seção 3 concede direitos limitados sobre patentes dos contribuidores e prevê quando essa concessão termina. Não garante proteção geral contra processos nem cobre automaticamente patentes de terceiros. A seção 6 não concede uma autorização geral de uso de marcas. A manutenção da sua versão fica com você.

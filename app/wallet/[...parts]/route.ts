@@ -1,3 +1,5 @@
+// Copyright 2026 JaoVitorzds
+// SPDX-License-Identifier: Apache-2.0
 import { NextRequest } from "next/server";
 import { pool, digest, check, same, url } from "../../../server/db";
 import {

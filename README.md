@@ -1,12 +1,26 @@
 # OpenPass
 
-Create loyalty cards for your shop and run the checkout from a browser.
+An open-source reference for building your own loyalty card system, from enrollment to checkout.
 
 ![Card Studio in the live preview](docs/studio.png)
 
-[Try the demo](https://jaovitorzds.github.io/openpass/demo/) · [Take the guided tour](https://jaovitorzds.github.io/openpass/demo/?tour=1) · [Self-host](#installation) · [Fork](https://github.com/JaoVitorzds/openpass/fork) · [Português do Brasil](docs/pt-BR.md)
+[Try the demo](https://jaovitorzds.github.io/openpass/demo/) · [Take the guided tour](https://jaovitorzds.github.io/openpass/demo/?tour=1) · [Build your own](#build-your-own-system) · [Installation guide](#installation) · [Português do Brasil](docs/pt-BR.md)
 
-**Public preview.** No account or download needed to try it. The self-hosted application runs on your own server. Web cards need no developer account. Native wallets require your issuer credentials and a device test before rollout. No payments, central customer database or OpenPass subscription.
+**Portfolio project.** Explore the working example and use it to design a system you own. You are responsible for your version, hosting, security, maintenance and updates. This repository comes with no commitment to future releases, fixes or support.
+
+## Build your own system
+
+1. **Define the experience.** Pick a business, a reward, a goal, an expiry policy and the languages you need. For a bakery, try six purchases for a pastry. Start with a web card. No issuer account is required.
+2. **Choose a starting point.** To build independently, give your developer or AI the [product blueprint](docs/blueprint.md). To adapt this implementation, work on a separate fork or a copy in your own repository. When redistributing, follow the [license](LICENSE) and preserve applicable notices. Your changes belong in your own repository.
+3. **Trace a purchase.** Read [the rules](src/domain.ts), [Card Studio](src/Studio.tsx), [enrollment and team access](server/service.ts), [the ledger](server/business.ts) and [delivery worker](server/worker.ts). The static demo has its own [browser storage](src/io.ts). Use the [tests](tests) to define behavior for your own version.
+4. **Replace the sample.** Create original artwork and copy. Set your own program, links, terms, branch coordinates and reward. Keep real records and secrets out of version control.
+5. **Install and verify your version.** Follow the [installation guide](#installation) if you keep the example setup. Test with fictional customers in two browsers. Confirm one purchase, one redemption and one restore before adding optional integrations.
+
+### Prompt for your AI assistant
+
+> Read the OpenPass blueprint and the example files linked above. Ask me about my business, branding, hosting and rewards. Build my own implementation in a new repository. Start with a web card, public shop QR, private member code and staff checkout. Use my own database, domain and secrets. Test simultaneous redemptions, role permissions and recovery. Explain the setup, backups and maintenance I will own. When redistributing adapted code, follow Apache-2.0 and the applicable third-party licenses. Never publish credentials or real customer data.
+
+Give the assistant the [blueprint](docs/blueprint.md) and repository link, or attach the relevant files if it cannot read GitHub. Keep your credentials on your server.
 
 ## Try it in one minute
 
@@ -38,11 +52,9 @@ Without issuer credentials, bookmark your private web card. In Safari use Share 
 
 ## Installation
 
-Install Node.js 24 and Docker with Compose v2, including Docker Desktop on Windows or macOS. Start Docker. Download and extract the [ZIP](https://github.com/JaoVitorzds/openpass/archive/HEAD.zip) and run `node setup.mjs` inside the project, or use Git.
+These steps apply to your own version when it retains the included setup script. Install Node.js 24 and Docker with Compose v2, including Docker Desktop on Windows or macOS. Start Docker and open a terminal in your project folder.
 
 ```sh
-git clone https://github.com/JaoVitorzds/openpass.git
-cd openpass
 node setup.mjs
 ```
 
@@ -50,12 +62,7 @@ Open [localhost:3000](http://localhost:3000). Keep the setup code printed in you
 
 Run `docker compose stop` to pause and `docker compose up -d` to resume. Keep the same folder, volumes, `.env` and `secrets/`. Read [self-hosting, backups and restore](docs/self-hosting.md) before use with real customers. The server demo is at `/demo/`. OpenPass never requires you to fork or use the public demo.
 
-## Build your own version
-
-- **Use it unchanged** on your own infrastructure. Change the visual identity in Card Studio.
-- **Fork or clone** to change your copy. A fork does not give you write access to the original repository. A pull request is a proposal that the maintainer can accept or decline.
-- **Start from scratch** with the [independent bilingual blueprint](docs/blueprint.md). Share it with an AI assistant or your developers. The specification is available under CC0-1.0. The application code is AGPL-3.0-only.
-- **Publish your own demo** with [Pages instructions](docs/github-pages.md). Click Star on GitHub if you want to find the project again.
+[How to publish a separate demo](docs/github-pages.md) · [Reference deployment and backup procedures](docs/self-hosting.md)
 
 ## Engineering decisions
 
@@ -94,4 +101,10 @@ console.log(state.member.balance)
 
 ## License
 
-SPDX-License-Identifier: AGPL-3.0-only. Read the [complete license](LICENSE). When you modify OpenPass and make it available over a network, prominently offer all remote users the corresponding source for that running version free of charge. Keep notices, build instructions and modifications available. Keep deployment secrets outside the source tree.
+SPDX-License-Identifier: Apache-2.0
+
+Copyright 2026 JaoVitorzds. The original OpenPass software is licensed under the [Apache License, Version 2.0](LICENSE). You can use, modify, host and sell your version, including as a closed-source product. No visible author credit, promotional link or source publication is required by this license.
+
+When distributing the work or a derivative, include the license, clearly identify modified files, preserve applicable source notices and reproduce applicable [NOTICE](NOTICE) attribution as described in section 4. Documentation or a bundled notice file can carry these notices. See [third-party licenses](docs/licenses.md).
+
+Section 3 grants rights under certain contributor patent claims and provides for termination of that patent grant for specified litigation. It does not clear third-party patent rights. Section 6 grants no general trademark rights. Use your own branding. The project is provided as is, without promises of support or updates.

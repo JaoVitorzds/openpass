@@ -27,6 +27,8 @@ import {
 } from "./domain";
 import { local, type Send, type RequestData } from "./io";
 import { Language, portuguese } from "./Language";
+import { Guide, tourKey, WalletHelp } from "./Guide";
+import { GraduationCap, WalletCards } from "lucide-react";
 import { Directory } from "./Directory";
 import { Studio } from "./Studio";
 import { Checkout, Events, Lookup, Modal } from "./Checkout";
@@ -73,6 +75,9 @@ export function App({
   start?: string;
   extra?: (p: Panel) => ReactNode;
 }) {
+  const [step, guide] = useState(
+    demo && start === "studio" && !localStorage.getItem(tourKey()) ? 0 : -1,
+  );
   const [s, set] = useState(initial),
     [d, edit] = useState(initial.design),
     [previous, undo] = useState<Design>(),
@@ -231,6 +236,12 @@ export function App({
       {title}
     </button>
   );
+  const help = (
+    <button className="helpWallet" onClick={() => show("wallet")}>
+      <WalletCards />
+      {t("How do I add it to Wallet?", "Como adicionar à carteira?")}
+    </button>
+  );
   const openCard = (m: Member) => (
     <>
       <Apple
@@ -247,7 +258,7 @@ export function App({
       </h2>
       {!m.active && <p>{t("Suspended", "Suspenso")}</p>}
       {live.tier && m.balance >= live.goal && <b>{live.tier}</b>}
-      {!demo && extra?.(panel)}
+      {demo ? help : extra?.(panel)}
       <Events t={t} events={m.events} />
       <p>
         {t(
@@ -325,6 +336,7 @@ export function App({
                       "QR da loja · Abre a adesão de exemplo em outro aparelho.",
                     )}
                   </small>
+                  {help}
                   <QRCodeSVG size={190} value={s.join} marginSize={4} />
                 </>
               ) : (
@@ -367,6 +379,17 @@ export function App({
               </button>
             )}
             <div className="bottom">
+              {demo && (
+                <button
+                  onClick={() => {
+                    go("studio");
+                    guide(0);
+                  }}
+                >
+                  <GraduationCap />
+                  {t("Quick tour", "Guia rápido")}
+                </button>
+              )}
               {navbutton(nav[6])}
               {demo && (
                 <button onClick={() => show("reset")}>
@@ -558,6 +581,19 @@ export function App({
           </main>
         </div>
       )}
+      {demo && step >= 0 && !modal && (
+        <Guide
+          {...{
+            t,
+            page,
+            step,
+            set: guide,
+            go,
+            full: member?.balance === live.goal,
+            redeemed: member?.events[0]?.kind === "redeem",
+          }}
+        />
+      )}
       {modal && (
         <Modal close={() => show("")}>
           <div className="row">
@@ -573,6 +609,7 @@ export function App({
             </button>
           </div>
           {message}
+          {modal === "wallet" && <WalletHelp t={t} />}
           {modal === "history" && <Events events={member!.events} t={t} />}
           {modal === "account" && (
             <>

@@ -19,6 +19,7 @@ test("coffee, enrollment, QR, storage and isolation", async ({
   };
   await page.goto("./");
   await page.getByRole("link", { name: "Try the demo" }).first().click();
+  await click("Skip tour");
   await expect(page.getByText("Saved locally")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   if (!isMobile) {
@@ -76,6 +77,7 @@ test("coffee, enrollment, QR, storage and isolation", async ({
   await expect(page.locator(".pass")).toContainText("0 / 8");
   const second = await browser.newPage();
   await second.goto(new URL("demo/", baseURL).href);
+  await second.getByText("Skip tour").click();
   await second
     .getByRole("button", { name: "Try the checkout" })
     .filter({ visible: true })
@@ -103,6 +105,7 @@ test("profile leads to the selected card and returns to the same member", async 
   isMobile,
 }) => {
   await page.goto("./demo/");
+  await page.getByText("Skip tour").click();
   const click = (name: string) =>
     page
       .getByRole("button", { name, exact: true })
@@ -131,4 +134,25 @@ test("profile leads to the selected card and returns to the same member", async 
   await expect(page.getByRole("heading", { name: "Noah Silva" })).toBeVisible();
   await click("Ver cartão web");
   await expect(page.locator(".pass")).toContainText("5 / 8");
+});
+
+test("guided tour and first visit", async ({ page }) => {
+  await page.goto("./demo/");
+  const click = (name: string) =>
+    page
+      .getByRole("button", { name, exact: true })
+      .filter({ visible: true })
+      .first()
+      .click({ timeout: 5000 });
+  await click("Start");
+  for (let i = 0; i < 5; i++) await click("Next");
+  await click("Add stamp");
+  await click("Redeem coffee");
+  await click("Confirm");
+  await expect(page.getByText("Check the receipt")).toBeVisible();
+  await click("Next");
+  await click("Finish");
+  await page.reload();
+  await expect(page.getByText("Saved locally")).toBeVisible();
+  await expect(page.getByText("Skip tour")).toHaveCount(0);
 });

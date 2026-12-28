@@ -7,7 +7,9 @@ test("two independent shops, real enrollment, checkout, concurrent redemption an
   browser,
 }) => {
   test.setTimeout(100000);
-  const urls = ["http://localhost:3191", "http://localhost:3192"];
+  const urls = process.env.TEST_SINGLE
+    ? ["http://localhost:3000"]
+    : ["http://localhost:3191", "http://localhost:3192"];
   const ids: string[] = [];
   for (const [i, url] of urls.entries()) {
     const page = await browser.newPage();
@@ -42,6 +44,14 @@ test("two independent shops, real enrollment, checkout, concurrent redemption an
     await expect(page.getByLabel("Program name")).toBeVisible({
       timeout: 7000,
     });
+    if (!setup) {
+      const orgs = (await (await post("load")).json()).orgs;
+      const own = orgs.find((x: { name: string }) => x.name === brand);
+      if (own && orgs[0].id !== own.id) {
+        await page.locator(".org").click();
+        await page.locator("dialog button").filter({ hasText: brand }).click();
+      }
+    }
     await page.getByLabel("Program name").fill("Rewards " + i);
     await button("#165641").click();
     await button("Publish").click();
@@ -127,9 +137,46 @@ test("two independent shops, real enrollment, checkout, concurrent redemption an
       data: { program, key: customer.recovery },
     });
     expect((await result.json()).member.id).toBe(member);
+    const invitation = (
+      await (await post("invite", { role: "cashier" })).json()
+    ).invitation;
+    const cashier = await browser.newPage();
+    const clerk = (op: string, data: object) =>
+      cashier.request.post(url + "/api/v1/" + op, {
+        headers: { Origin: url },
+        data,
+      });
+    const signup = await clerk("onboard", {
+      key: invitation,
+      name: "Example Cashier",
+      email: randomUUID() + "@example.com",
+      password: randomUUID(),
+    });
+    expect(signup.ok()).toBe(true);
+    expect((await clerk("publish", { program, version: 1 })).status()).toBe(
+      403,
+    );
+    const found = await (await clerk("lookup", { code: qr })).json();
+    expect(found.member.balance).toBe(0);
+    expect(found.members).toBeUndefined();
+    await cashier.close();
+    const secondOrg = await (
+      await post("organization", {
+        brand: "Separate shop",
+        currency: "USD",
+        store: { name: "Central", address: "", zone: "UTC" },
+        design: after.design,
+      })
+    ).json();
+    expect((await post("load", { org: secondOrg.org, program })).status()).toBe(
+      403,
+    );
+    expect(
+      (await post("lookup", { org: secondOrg.org, code: qr })).status(),
+    ).toBe(403);
     await page.close();
     await phone.close();
     await recover.close();
   }
-  expect(ids[0] !== ids[1]).toBe(true);
+  if (ids.length === 2) expect(ids[0] !== ids[1]).toBe(true);
 });

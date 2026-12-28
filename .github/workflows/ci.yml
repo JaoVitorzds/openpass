@@ -28,3 +28,15 @@ jobs:
           docker compose ps --status running --services | grep -q worker
           docker compose restart web
           curl -fsS --retry 10 --retry-connrefused http://localhost:3000/health
+      - name: Enroll a synthetic member and check roles, balance and restore
+        run: |
+          export SETUP_CODE="$(sed -n 's/^SETUP_CODE=//p' .env)"
+          echo "::add-mask::$SETUP_CODE"
+          TEST_SINGLE=1 TEST_HOST=1 pnpm exec playwright test hosted --project=desktop
+          docker compose exec -T db pg_dump -U openpass -Fc -f /tmp/check.dump openpass
+          docker compose exec -T db createdb -U openpass restored
+          docker compose exec -T db pg_restore -U openpass --exit-on-error -d restored /tmp/check.dump
+          test "$(docker compose exec -T db psql -U openpass -d restored -Atc 'SELECT COUNT(*) FROM ledger')" = 9
+          docker compose restart db web
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 3 http://localhost:3000/health
+          test "$(docker compose exec -T db psql -U openpass -d openpass -Atc 'SELECT COUNT(*) FROM ledger')" = 9

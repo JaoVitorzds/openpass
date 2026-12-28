@@ -78,7 +78,12 @@ export function App({
   extra?: (p: Panel) => ReactNode;
 }) {
   const [step, guide] = useState(
-    demo && start === "studio" && !localStorage.getItem(tourKey()) ? 0 : -1,
+    demo &&
+      start === "studio" &&
+      (!localStorage.getItem(tourKey()) ||
+        new URLSearchParams(location.search).has("tour"))
+      ? 0
+      : -1,
   );
   const [s, set] = useState(initial),
     [d, edit] = useState(initial.design),
@@ -154,6 +159,7 @@ export function App({
     }
   };
   useEffect(() => {
+    if (!editOK) return;
     if (
       JSON.stringify(schema.parse(s.design)) ===
       JSON.stringify(schema.safeParse(d).data)
@@ -167,7 +173,10 @@ export function App({
     }
     status("saving");
     const timer = setTimeout(async () => {
-      if (savingRef.current) return;
+      if (savingRef.current) {
+        retry((n) => n + 1);
+        return;
+      }
       savingRef.current = true;
       try {
         const r = await send("draft", {
@@ -266,6 +275,12 @@ export function App({
       </h2>
       {!m.active && <p>{t("Suspended", "Suspenso")}</p>}
       {live.tier && m.balance >= live.goal && <b>{live.tier}</b>}
+      <small>
+        {t(
+          "Personal QR · Show this code to the cashier.",
+          "QR individual · Mostre este código ao atendente.",
+        )}
+      </small>
       {demo ? help : extra?.(panel)}
       <Events t={t} events={m.events} />
       <p>

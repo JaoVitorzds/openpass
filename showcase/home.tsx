@@ -130,6 +130,60 @@ function Home() {
           )}
         </p>
       </section>
+      <section id="wallets">
+        <b>QR · NFC · WALLET</b>
+        <h2>{t("Which code do I scan?", "Qual código eu escaneio?")}</h2>
+        <div className="steps">
+          <article>
+            <h3>{t("At the counter", "No balcão")}</h3>
+            <p>
+              {t(
+                "Print the shop QR or write the enrollment link to a blank NFC tag. Customers scan or tap it with their phone.",
+                "Imprima o QR da loja ou grave o link de adesão numa etiqueta NFC vazia. O cliente lê o QR ou aproxima o celular da etiqueta.",
+              )}
+            </p>
+            <a className="btn" href="./demo/?view=share">
+              {t("Show shop QR", "Mostrar QR da loja")}
+              <ArrowRight />
+            </a>
+          </article>
+          <article>
+            <h3>{t("On your phone", "No celular")}</h3>
+            <p>
+              {t(
+                "Join and open the web card. On a configured server, tap Add to Apple Wallet or Add to Google Wallet and confirm. This demo uses the web card.",
+                "Faça a adesão e abra o cartão web. Na loja configurada, toque em Adicionar à Carteira da Apple ou do Google e confirme. A demo usa o cartão web.",
+              )}
+            </p>
+            <a className="btn" href="./demo/?view=card">
+              {t("View sample card", "Ver cartão de exemplo")}
+              <ArrowRight />
+            </a>
+          </article>
+          <article>
+            <h3>{t("For each purchase", "A cada compra")}</h3>
+            <p>
+              {t(
+                "Staff scan the personal QR or enter the code under it. The cashier confirms each stamp or redemption.",
+                "O atendente lê o QR individual ou digita o código abaixo dele. O caixa confirma cada carimbo ou resgate.",
+              )}
+            </p>
+            <a className="btn" href="./demo/?view=scan">
+              {t("Open checkout", "Abrir caixa")}
+              <ArrowRight />
+            </a>
+          </article>
+        </div>
+        <p>
+          {t(
+            "With store coordinates set, Apple Wallet may show the pass nearby with a message based on the remaining stamps. The device controls when it appears.",
+            "Com as coordenadas da loja, a Carteira da Apple pode sugerir o passe nas proximidades e mostrar quantos carimbos faltam. O aparelho decide quando exibir.",
+          )}
+        </p>
+        <a className="btn" href="./demo/?tour=1">
+          {t("Start guided tour", "Iniciar tutorial")}
+        </a>
+      </section>
       <section id="install">
         <b>{t("SELF-HOST", "INSTALAÇÃO")}</b>
         <h2>{t("Run your own OpenPass", "Tenha seu próprio OpenPass")}</h2>
@@ -139,6 +193,17 @@ function Home() {
             "Sua marca, dados e credenciais ficam no seu servidor. Baixe o código direto ou faça um fork do projeto.",
           )}
         </p>
+        <p>
+          {t(
+            "Install Node.js 24 and Docker with Compose. Unzip the source, open a terminal in the project and run",
+            "Instale Node.js 24 e Docker com Compose. Extraia o código, abra o terminal na pasta do projeto e execute",
+          )}{" "}
+          <code>node setup.mjs</code>.{" "}
+          {t(
+            "Open localhost:3000 and enter the one-time code. Use HTTPS for your store.",
+            "Abra localhost:3000 e informe o código único. Use HTTPS para atender seus clientes.",
+          )}
+        </p>
         {source && (
           <>
             <div className="actions">
@@ -146,7 +211,12 @@ function Home() {
                 <Download />
                 {t("Download ZIP", "Baixar ZIP")}
               </a>
-              <a className="btn" href={source + "#installation"}>
+              <a
+                className="btn"
+                href={
+                  source + (pt ? "/blob/HEAD/docs/pt-BR.md" : "#installation")
+                }
+              >
                 <BookOpen />
                 {t("Installation guide", "Guia de instalação")}
               </a>

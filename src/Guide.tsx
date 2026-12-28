@@ -108,8 +108,8 @@ export function Guide({
     [
       t("Where do customers join?", "Como o cliente entra?"),
       t(
-        "Open Preview enrollment to see the shop QR. Customers scan it with their camera. The web card works without Apple or Google.",
-        "Clique em Ver adesão para ver o QR da loja. O cliente lê com a câmera do celular. O cartão web dispensa Apple e Google.",
+        "Open Preview enrollment. Use Shop QR & NFC in the menu to print the code or write the same link to a tag.",
+        "Toque em Ver adesão. No menu, QR da loja e NFC permite imprimir o código ou gravar o link em uma etiqueta.",
       ),
       ".bar .primary",
     ],
